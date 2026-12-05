@@ -1,15 +1,21 @@
+import { Button } from '../design-system/components';
 import { PhoneFrame } from './PhoneFrame';
-import duo from '../assets/illustrations/duo.webp';
+import illustration from '../assets/splash/illustration.svg';
+import logos from '../assets/splash/logos.svg';
 
-/** 앱을 켰을 때 가장 먼저 보이는 "Splash" 프레임 */
-export function SplashScreen({ leaving = false }: { leaving?: boolean }) {
+/** Figma: Section 1 › "스플래시" — 일러스트, duolingo × ChatGPT 로고, 시작하기 / 이미 계정이 있어요 */
+export function SplashScreen({ onStart, onHaveAccount }: { onStart?: () => void; onHaveAccount?: () => void }) {
   return (
-    <PhoneFrame bareStatusBar>
-      <div className={`screen splash${leaving ? ' is-leaving' : ''}`} data-frame="Splash">
-        <img className="splash__duo" src={duo} width={176} alt="" draggable={false} />
-        <h1 className="splash__word">learningduo</h1>
-        <p className="splash__tag ds-text-b6">하루 5분, 한 단어씩 같이 배워요</p>
-        <span className="splash__dots" aria-hidden><i /><i /><i /></span>
+    <PhoneFrame>
+      <div className="screen splash" data-frame="Splash">
+        <div className="splash__main">
+          <img className="splash__art" src={illustration} width={390} height={249} alt="듀오링고 친구들" draggable={false} />
+          <img className="splash__logos" src={logos} width={290} height={63} alt="duolingo x ChatGPT — 더욱 개인화된 듀오링고를 즐겨보세요!" draggable={false} />
+        </div>
+        <div className="splash__buttons">
+          <Button variant="primary" onClick={onStart}>시작하기</Button>
+          <Button variant="secondary" onClick={onHaveAccount}>이미 계정이 있어요</Button>
+        </div>
       </div>
     </PhoneFrame>
   );
