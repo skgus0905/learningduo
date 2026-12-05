@@ -290,3 +290,40 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font-weight: 800;
 }
 .ds-profile__caption { color: var(--color-text-secondary); }
+
+/* ───────── Top stat bar (Home) ───────── */
+.ds-topstat { display: flex; align-items: center; gap: 24px; height: 32px; padding: 0 16px; }
+.ds-topstat__course { display: inline-flex; padding: 0; border: 0; background: none; cursor: pointer; }
+.ds-topstat__items { display: flex; flex: 1; justify-content: space-between; margin-left: 40px; }
+.ds-topstat__item { display: inline-flex; align-items: center; gap: 6px; }
+.ds-topstat__item--streak { color: var(--color-fox-500, #ff9600); }
+.ds-topstat__item--gems { color: var(--color-feather-green-600); }
+.ds-topstat__item--hearts { color: var(--color-cardinal-500, #ff4b4b); }
+
+/* ───────── Learning path (Home) ───────── */
+.ds-path { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 52px 0 24px; }
+.ds-path__row { position: relative; display: flex; justify-content: center; width: 100%; transform: translateX(var(--x, 0)); }
+.ds-path__node {
+  display: inline-flex; align-items: center; justify-content: center; width: 70px; height: 57px;
+  padding: 0; border: 0; border-radius: 50%; background: #e5e5e5;
+  box-shadow: 0 8px 0 #b7b7b7; cursor: default; transform: translateY(-4px);
+}
+.ds-path__node--active { background: var(--color-feather-green-600); box-shadow: 0 8px 0 #46a302; cursor: pointer; }
+.ds-path__node--active:active { transform: translateY(0); box-shadow: 0 4px 0 #46a302; }
+.ds-path__chest { padding: 0; border: 0; background: none; cursor: default; filter: grayscale(1) opacity(.55); }
+.ds-path__start { position: relative; display: flex; flex-direction: column; align-items: center; }
+.ds-path__tip {
+  position: absolute; top: -52px; left: 50%; transform: translateX(-50%); padding: 12px 16px;
+  border: 2px solid var(--color-border); border-radius: 12px; background: #fff;
+  color: var(--color-feather-green-600); letter-spacing: .04em; white-space: nowrap; text-transform: uppercase;
+}
+.ds-path__tip::after {
+  content: ''; position: absolute; left: 50%; bottom: -8px; width: 12px; height: 12px;
+  background: #fff; border: solid var(--color-border); border-width: 0 2px 2px 0; transform: translateX(-50%) rotate(45deg);
+}
+.ds-path__ring {
+  display: inline-flex; padding: 9px; border-radius: 50%;
+  background: conic-gradient(#ffc800 calc(var(--p) * 360deg), #e5e5e5 0);
+}
+.ds-path__ring > .ds-path__node { outline: 6px solid #fff; }
+.ds-path__mascot { position: absolute; top: 50%; left: 50%; transform: translate(calc(-50% + var(--mx, 0px)), -50%); }

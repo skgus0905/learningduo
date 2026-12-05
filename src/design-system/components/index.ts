@@ -11,3 +11,5 @@ export * from './SectionHeader';
 export * from './CategoryCard';
 export * from './DuoSpeech';
 export * from './ProfileHeader';
+export * from './TopStatBar';
+export * from './LearningPath';

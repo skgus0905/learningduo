@@ -15,6 +15,7 @@ import {
 } from './design-system/components';
 import { colors, radius, shadow, spacing, typography } from './design-system/tokens';
 import './showcase.css';
+import { HomeScreen, ProfileScreen } from './screens';
 
 import spain from './assets/flags/spain.webp';
 import france from './assets/flags/france.webp';
@@ -35,9 +36,27 @@ export default function App() {
   const [word, setWord] = useState('one');
   const [nav, setNav] = useState<NavKey>('home');
   const [progress, setProgress] = useState(30);
+  const [view, setView] = useState<'screens' | 'system'>('screens');
 
   return (
     <div className="sc">
+      <div className="sc-tabs" role="tablist">
+        <button role="tab" aria-selected={view === 'screens'} className={view === 'screens' ? 'is-on' : ''} onClick={() => setView('screens')}>화면 예시</button>
+        <button role="tab" aria-selected={view === 'system'} className={view === 'system' ? 'is-on' : ''} onClick={() => setView('system')}>디자인 시스템</button>
+      </div>
+      {view === 'screens' && (
+        <div className="screens-row">
+          <div className="screens-col">
+            <HomeScreen />
+            <span className="ds-text-b5 screens-col__label">홈 · 학습 경로</span>
+          </div>
+          <div className="screens-col">
+            <ProfileScreen />
+            <span className="ds-text-b5 screens-col__label">프로필</span>
+          </div>
+        </div>
+      )}
+      {view === 'system' && (<>
       <header className="sc-hero">
         <p className="ds-text-b7 sc-eyebrow">LEARNINGDUO · DESIGN SYSTEM</p>
         <h1 className="sc-title">Duolingo Design Language</h1>
@@ -193,6 +212,7 @@ export default function App() {
           </div>
         </div>
       </section>
+      </>)}
     </div>
   );
 }
