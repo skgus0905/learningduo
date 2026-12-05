@@ -1,5 +1,4 @@
 import cover from '../../assets/illustrations/profile-cover.svg';
-import settings from '../../assets/icons/settings.svg';
 
 /** Figma: Components ❖ › Social cards — 프로필 상단 */
 export interface ProfileHeaderProps {
@@ -33,7 +32,10 @@ export function ProfileHeader({
       <div className="ds-profile__cover" style={characterSrc ? undefined : { backgroundImage: `url(${cover})` }}>
         {characterSrc && <span className="ds-profile__character"><img src={characterSrc} alt="내 캐릭터" /></span>}
         <button type="button" className="ds-profile__settings" onClick={onSettings} aria-label="설정">
-          <img src={settings} width={31} height={31} alt="" />
+          <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden fill="none" stroke="#4b4b4b" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12.220 2h-.440a2 2 0 0 0-2 2v.180a2 2 0 0 1-1 1.730l-.430.250a2 2 0 0 1-2 0l-.150-.080a2 2 0 0 0-2.730.730l-.220.380a2 2 0 0 0 .730 2.730l.150.100a2 2 0 0 1 1 1.720v.510a2 2 0 0 1-1 1.740l-.150.090a2 2 0 0 0-.730 2.730l.220.380a2 2 0 0 0 2.730.730l.150-.080a2 2 0 0 1 2 0l.430.250a2 2 0 0 1 1 1.730V20a2 2 0 0 0 2 2h.440a2 2 0 0 0 2-2v-.180a2 2 0 0 1 1-1.730l.430-.250a2 2 0 0 1 2 0l.150.080a2 2 0 0 0 2.730-.730l.220-.390a2 2 0 0 0-.730-2.730l-.150-.080a2 2 0 0 1-1-1.740v-.500a2 2 0 0 1 1-1.740l.150-.090a2 2 0 0 0 .730-2.730l-.220-.380a2 2 0 0 0-2.730-.730l-.150.080a2 2 0 0 1-2 0l-.430-.250a2 2 0 0 1-1-1.730V4a2 2 0 0 0-2-2z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
         </button>
       </div>
       <div className="ds-profile__name">

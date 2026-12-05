@@ -347,4 +347,12 @@ button.more-row { cursor: pointer; }
 .sec__bubble, .sec__row p, .unit__text, .gbubble__text { word-break: keep-all; overflow-wrap: break-word; }
 
 /* 오늘의 미션 배너: 안쪽 여백을 넉넉하게 */
-.chat__mission { gap: 12px; margin: 12px var(--page-x) 0; padding: 16px 18px; border-radius: 16px; }
+.screen > .chat__mission { width: calc(100% - 2 * var(--page-x)); gap: 10px; margin: 12px var(--page-x) 0; padding: 12px 14px; }
+
+/* 프로필: 캐릭터 다시 만들기 배너 */
+.profile-regen { margin: 0 var(--page-x); }
+.profile-regen .profile-complete__text { max-width: 62%; }
+.profile-regen .profile-complete__sub { text-transform: none; letter-spacing: 0; }
+.profile-regen .profile-complete__btn { letter-spacing: 0; }
+.profile-regen .profile-complete__duo { right: 12px; top: 14px; mix-blend-mode: normal; }
+.profile-regen .profile-complete__text { word-break: keep-all; }

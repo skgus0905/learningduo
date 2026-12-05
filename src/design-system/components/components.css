@@ -270,7 +270,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   display: flex;
   justify-content: flex-end;
   height: 241px;
-  padding: 54px 18px;
+  padding: 14px 16px;
   background: var(--color-nav-active-bg) center / cover no-repeat;
 }
 .ds-profile__cover { position: relative; }
@@ -280,15 +280,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .ds-profile__name { display: flex; flex-direction: column; gap: 6px; padding: 0 var(--page-x, 14px); color: var(--color-text-primary); }
 .ds-profile__meta { display: flex; align-items: center; gap: 6px; color: var(--color-text-secondary); }
 .ds-profile__dot { font-size: 10px; }
-.ds-profile__stats { display: flex; align-items: stretch; gap: 5px; padding: 0 var(--page-x, 14px); }
+.ds-profile__stats { display: flex; align-items: stretch; gap: 0; padding: 0 var(--page-x, 14px); }
 .ds-profile__stat {
   display: flex;
   flex-direction: column;
-  padding: 0 24px 0 20px;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 0 0 18px;
   border-right: var(--stroke-1) solid var(--color-border-strong);
   color: var(--color-text-primary);
 }
-.ds-profile__stat--courses { padding-left: 0; padding-right: 26px; }
+.ds-profile__stat--courses { padding-left: 0; padding-right: 0; }
 .ds-profile__stat--last { border-right: 0; }
 .ds-profile__courses { display: flex; align-items: center; gap: 7px; }
 .ds-profile__courses img { border-radius: var(--radius-4); object-fit: contain; }

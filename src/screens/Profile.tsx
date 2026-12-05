@@ -4,6 +4,7 @@ import { useApp } from './app-state';
 import { ProfileCard } from './Onboarding';
 import { useBadges, useRelation } from './Board';
 import { CHARACTERS, LANGS } from './data';
+import duo from '../assets/illustrations/duo.svg';
 import userAdd from '../assets/icons/user-add.svg';
 import share from '../assets/icons/share.svg';
 import streak from '../assets/icons/streak.svg';
@@ -30,13 +31,22 @@ export function ProfileScreen({ onBack, onSettings, onRegenerate }: { onBack: ()
           characterSrc={CHARACTERS[me.character].src}
           onSettings={onSettings}
         />
-        <button type="button" className="profile__regen ds-text-b5" onClick={onRegenerate}><EmojiIcon emoji="✨" size={20} /> AI 캐릭터 다시 만들기</button>
 
         {/* ③ 친구 추가 · 공유 */}
         <div className="profile-actions">
           <Button variant="outline" icon={<img src={userAdd} width={22} height={16} alt="" />}>친구 추가</Button>
           <Button variant="icon" aria-label="공유" icon={<img src={share} width={22} height={24} alt="" />} />
         </div>
+
+        {/* 캐릭터 다시 만들기 배너 */}
+        <section className="profile-complete profile-regen">
+          <div className="profile-complete__text">
+            <b className="ds-text-h4">캐릭터를 바꿔 볼까요?</b>
+            <span className="ds-text-b6 profile-complete__sub">사진으로 새로 만들 수 있어요</span>
+          </div>
+          <img className="profile-complete__duo" src={duo} width={84} alt="" draggable={false} />
+          <button type="button" className="profile-complete__btn ds-text-h8" onClick={onRegenerate}>캐릭터 다시 만들기</button>
+        </section>
 
         {/* ④ 듀오 · 스트릭 · 함께한 시간 · 관계 레벨 */}
         <section className="profile__section">
