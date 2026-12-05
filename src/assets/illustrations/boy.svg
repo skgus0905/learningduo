@@ -3,7 +3,7 @@
 <g id="Components">
 <rect width="2100" height="1489" transform="translate(-341 -668.564)" fill="white"/>
 <g id="Categories">
-<g id="Frame 93" filter="url(#filter0_d_130_1944)">
+<g id="Frame 93">
 <path d="M-17.5 -20.5645C-17.5 -27.1919 -12.1274 -32.5645 -5.5 -32.5645H141C147.627 -32.5645 153 -27.1919 153 -20.5645V172.436C153 179.063 147.627 184.436 141 184.436H-5.5C-12.1274 184.436 -17.5 179.063 -17.5 172.436V-20.5645Z" fill="white" shape-rendering="crispEdges"/>
 <path d="M-5.5 -31.5645H141C147.075 -31.5645 152 -26.6396 152 -20.5645V172.436C152 178.511 147.075 183.436 141 183.436H-5.5C-11.5751 183.436 -16.5 178.511 -16.5 172.436V-20.5645C-16.5 -26.6396 -11.5751 -31.5645 -5.5 -31.5645Z" stroke="#EBEBEB" stroke-width="2" shape-rendering="crispEdges"/>
 <g id="Frame">
@@ -68,15 +68,7 @@
 </g>
 </g>
 <defs>
-<filter id="filter0_d_130_1944" x="-17.5" y="-32.5645" width="170.5" height="219" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-<feOffset dy="2"/>
-<feComposite in2="hardAlpha" operator="out"/>
-<feColorMatrix type="matrix" values="0 0 0 0 0.921569 0 0 0 0 0.921569 0 0 0 0 0.921569 0 0 0 1 0"/>
-<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_130_1944"/>
-<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_130_1944" result="shape"/>
-</filter>
+
 <clipPath id="clip0_130_1944">
 <rect width="136" height="121.62" fill="white"/>
 </clipPath>
