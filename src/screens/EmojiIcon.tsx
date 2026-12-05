@@ -7,6 +7,7 @@ import streak from '../assets/icons/streak.svg';
 // Flat, rounded illustrations use a shared 64px transparent canvas.
 // Saved interest strings remain unchanged so matching still works for existing profiles.
 const iconFiles = import.meta.glob('../assets/emoji/*.svg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const imageFiles = import.meta.glob('../assets/emoji/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 const slugs: Record<string, string> = {
   '🎬':'movie','☕':'coffee','💼':'business','✈️':'travel','🎧':'music','✍️':'writing',
   '📷':'camera','🍳':'cooking','🏃':'running','🎮':'gaming','📚':'books','🖼️':'gallery',
@@ -17,7 +18,8 @@ const slugs: Record<string, string> = {
 const existing: Record<string, string> = { '💬': chat, '🏠': home, '👤': profile, '🙋': profile, '🔥': streak };
 
 export function EmojiIcon({ emoji, size = 24, className }: { emoji: string; size?: number; className?: string }) {
-  const src = existing[emoji] ?? iconFiles[`../assets/emoji/${slugs[emoji]}.svg`];
+  const slug = slugs[emoji];
+  const src = existing[emoji] ?? imageFiles[`../assets/emoji/${slug}.png`] ?? iconFiles[`../assets/emoji/${slug}.svg`];
   if (!src) return null;
   const style: CSSProperties = { width: size, height: size, flexShrink: 0, objectFit: 'contain', verticalAlign: 'middle' };
   return <img src={src} alt="" aria-hidden className={className} style={style} />;
