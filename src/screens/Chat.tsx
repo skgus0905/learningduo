@@ -3,6 +3,7 @@ import type { NavKey } from '../design-system/components';
 import { TabLayout } from './TabLayout';
 import { useApp } from './app-state';
 import { CHARACTERS, KOREAN_FLAG, LANGS } from './data';
+import { EmojiIcon } from './EmojiIcon';
 
 /** 채팅 — 레슨에서 배운 표현으로 상대에게 실제처럼 말해 보는 실습 */
 export function ChatScreen({ onNavigate, onStartLesson }: { onNavigate?: (key: NavKey) => void; onStartLesson?: () => void }) {
@@ -63,7 +64,7 @@ export function ChatScreen({ onNavigate, onStartLesson }: { onNavigate?: (key: N
       </header>
 
       <div className={`chat__mission${missionDone ? ' is-done' : ''}`}>
-        <span aria-hidden>{missionDone ? '✅' : '🎬'}</span>
+        <span aria-hidden><EmojiIcon emoji={missionDone ? '✅' : '🎬'} size={24} /></span>
         <span className="ds-text-b5">오늘의 미션 · {partner.name}이(가) 가장 좋아하는 영화 알아내기</span>
         <em className="ds-text-b7">{missionDone ? '완료' : '진행 중'}</em>
       </div>
@@ -85,7 +86,7 @@ export function ChatScreen({ onNavigate, onStartLesson }: { onNavigate?: (key: N
       </div>
 
       {just && (
-        <div className="chat__toast ds-text-b5" role="status">🎉 미션 완료! 알게 된 내용이 로드맵에 반영돼요</div>
+        <div className="chat__toast ds-text-b5" role="status"><EmojiIcon emoji="🎉" size={22} /> 미션 완료! 알게 된 내용이 로드맵에 반영돼요</div>
       )}
 
       <div className="chat__compose">
@@ -94,7 +95,7 @@ export function ChatScreen({ onNavigate, onStartLesson }: { onNavigate?: (key: N
             x.open ? (
               <button key={x.t} type="button" className="chip-suggest ds-text-b5" onClick={() => setText(x.t)}>{x.t}</button>
             ) : (
-              <button key={x.t} type="button" className="chip-suggest is-locked ds-text-b5" onClick={onStartLesson}>🔒 레슨에서 배우면 열려요</button>
+              <button key={x.t} type="button" className="chip-suggest is-locked ds-text-b5" onClick={onStartLesson}><EmojiIcon emoji="🔒" size={18} /> 레슨에서 배우면 열려요</button>
             ),
           ).filter((_, i) => i < 3)}
         </div>

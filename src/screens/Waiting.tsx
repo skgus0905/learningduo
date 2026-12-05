@@ -3,6 +3,7 @@ import { Button } from '../design-system/components';
 import { PhoneFrame } from './PhoneFrame';
 import { useApp } from './app-state';
 import { CHARACTERS } from './data';
+import { EmojiIcon } from './EmojiIcon';
 
 /** 듀오 신청 후 → 기다리는 화면 → 수락 → 둘만의 커리큘럼 만드는 화면 → 홈 */
 const BUILD = ['두 사람의 프로필 합치기', '공통 관심사에서 첫 주제 찾기', '두 사람 수준에 맞게 섹션 나누기', '첫 공동 미션 만들기'];
@@ -39,7 +40,7 @@ export function WaitingScreen({ onCancel, onReady }: { onCancel: () => void; onR
           <div className={`wait__pair wait__pair--${phase}`}>
             <figure className="wait__who"><span className="wait__pic"><img src={mine} alt="" /></span><figcaption className="ds-text-b5">{me.name}</figcaption></figure>
             <span className="wait__link" aria-hidden>
-              {phase === 'waiting' ? <i /> : <b>🤝</b>}
+              {phase === 'waiting' ? <i /> : <b><EmojiIcon emoji="🤝" size={40} /></b>}
             </span>
             <figure className="wait__who"><span className="wait__pic"><img src={theirs} alt="" /></span><figcaption className="ds-text-b5">{partner.name}</figcaption></figure>
           </div>
@@ -56,7 +57,7 @@ export function WaitingScreen({ onCancel, onReady }: { onCancel: () => void; onR
           )}
           {phase === 'accepted' && (
             <div className="wait__text">
-              <h1 className="ds-text-h2">{partner.name}님이 수락했어요! 🎉</h1>
+              <h1 className="ds-text-h2">{partner.name}님이 수락했어요! <EmojiIcon emoji="🎉" size={30} /></h1>
               <p className="ds-text-b3">이제 둘이 함께 배워요.</p>
             </div>
           )}

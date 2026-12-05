@@ -8,6 +8,7 @@ import userAdd from '../assets/icons/user-add.svg';
 import share from '../assets/icons/share.svg';
 import streak from '../assets/icons/streak.svg';
 import xp from '../assets/icons/xp.svg';
+import { EmojiIcon } from './EmojiIcon';
 
 /** 프로필 — 홈 상단의 내 프로필 버튼으로 들어와요 */
 export function ProfileScreen({ onBack, onSettings, onRegenerate }: { onBack: () => void; onSettings: () => void; onRegenerate: () => void }) {
@@ -29,7 +30,7 @@ export function ProfileScreen({ onBack, onSettings, onRegenerate }: { onBack: ()
           characterSrc={CHARACTERS[me.character].src}
           onSettings={onSettings}
         />
-        <button type="button" className="profile__regen ds-text-b5" onClick={onRegenerate}>✨ AI 캐릭터 다시 만들기</button>
+        <button type="button" className="profile__regen ds-text-b5" onClick={onRegenerate}><EmojiIcon emoji="✨" size={20} /> AI 캐릭터 다시 만들기</button>
 
         {/* ③ 친구 추가 · 공유 */}
         <div className="profile-actions">
@@ -72,7 +73,7 @@ export function ProfileScreen({ onBack, onSettings, onRegenerate }: { onBack: ()
           <div className="badge-grid">
             {badges.map((b) => (
               <div key={b.id} className={`badge${b.earned ? '' : ' is-locked'}`}>
-                <span className="badge__emoji" aria-hidden>{b.earned ? b.emoji : '🔒'}</span>
+                <span className="badge__emoji" aria-hidden><EmojiIcon emoji={b.earned ? b.emoji : '🔒'} size={36} /></span>
                 <span className="ds-text-b5">{b.title}</span>
               </div>
             ))}

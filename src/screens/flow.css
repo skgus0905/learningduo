@@ -1,5 +1,5 @@
 /* 온보딩 · 레슨 · 채팅 · 듀오보드 등 전체 흐름 화면 스타일 (디자인 시스템 컴포넌트 위에 배치만 해요) */
-.chip { display: inline-flex; align-items: center; padding: 3px 10px; border: 2px solid #e5e5e5; border-radius: 12px; background: #fff; color: #4b4b4b; white-space: nowrap; }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border: 2px solid #e5e5e5; border-radius: 12px; background: #fff; color: #4b4b4b; white-space: nowrap; }
 .chip--shared { border-color: #b9e996; background: #e8f9d9; color: var(--color-feather-green-800); }
 .is-disabled { opacity: .4; pointer-events: none; }
 .step__footer-stack { display: flex; flex-direction: column; gap: 12px; }
@@ -150,7 +150,7 @@
 .guide__sub { margin: 0; color: #777; }
 .guide__item { display: flex; align-items: center; gap: 14px; padding: 14px; border: 2px solid #e5e5e5; border-bottom-width: 4px; border-radius: 16px; background: #fff; text-align: left; cursor: pointer; }
 .guide__item.is-locked { opacity: .55; cursor: default; }
-.guide__sound { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: var(--color-macaw-500); box-shadow: 0 3px 0 var(--color-macaw-600); font-size: 20px; }
+.guide__sound { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: #ddf4ff; box-shadow: 0 3px 0 #84d8ff; }
 .guide__text { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; color: #4b4b4b; }
 .guide__text span { color: #777; }
 .guide__tag { color: #afafaf; }
@@ -263,7 +263,7 @@
 .board__phrases em { color: #afafaf; font-style: normal; }
 .badge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .badge { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px 12px; border: 2px solid #ffe08a; border-bottom-width: 4px; border-radius: 16px; background: #fffaf0; color: #4b4b4b; text-align: center; cursor: pointer; }
-.badge__emoji { font-size: 34px; line-height: 1; }
+.badge__emoji { display: grid; place-items: center; min-height: 38px; }
 .badge__desc { color: #777; }
 .badge.is-locked { border-color: #e5e5e5; background: #f7f7f7; color: #afafaf; filter: grayscale(1); }
 

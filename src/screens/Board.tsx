@@ -5,6 +5,7 @@ import { useApp } from './app-state';
 import { CHARACTERS, LANGS, speak } from './data';
 import streak from '../assets/icons/streak.svg';
 import xp from '../assets/icons/xp.svg';
+import { EmojiIcon } from './EmojiIcon';
 
 export interface Badge { id: string; emoji: string; title: string; desc: string; earned: boolean; ai?: string }
 
@@ -84,7 +85,7 @@ export function BoardScreen({ onNavigate }: { onNavigate?: (key: NavKey) => void
         <section className="board__recap">
           <h2 className="ds-text-h3">Recap</h2>
           <div className="recap">
-            <span className="ds-text-b7 recap__tag">✨ ChatGPT가 읽고 정리했어요</span>
+            <span className="ds-text-b7 recap__tag"><EmojiIcon emoji="✨" size={18} /> ChatGPT가 읽고 정리했어요</span>
             <p className="ds-text-b3">
               {missionDone
                 ? `이번 주 ${me.name}는 ${partner?.name}에게 직접 영화 취향을 물어봤고, ‘${partner?.movie}’ 이야기를 끌어냈어요. 다음엔 이유를 묻는 표현에 도전해 봐요.`
@@ -101,7 +102,7 @@ export function BoardScreen({ onNavigate }: { onNavigate?: (key: NavKey) => void
               {shared.map((e) => (
                 <li key={e.t}>
                   <button type="button" onClick={() => speak(e.t, me.learn)}>
-                    <span aria-hidden>🔊</span>
+                    <EmojiIcon emoji="🔊" size={22} />
                     <span><b className="ds-text-b1">{e.t}</b><span className="ds-text-b6">{e.ko}</span></span>
                     <em className="ds-text-b7">{e.from}</em>
                   </button>
@@ -115,15 +116,15 @@ export function BoardScreen({ onNavigate }: { onNavigate?: (key: NavKey) => void
           <h2 className="ds-text-h3">배지 · 업적</h2>
           {featured && (
             <div className="recap recap--badge">
-              <span className="ds-text-b7 recap__tag">🏆 방금 기념된 순간</span>
-              <b className="ds-text-h5">{featured.emoji} {featured.title}</b>
+              <span className="ds-text-b7 recap__tag"><EmojiIcon emoji="🏆" size={18} /> 방금 기념된 순간</span>
+              <b className="ds-text-h5"><EmojiIcon emoji={featured.emoji} size={26} /> {featured.title}</b>
               <p className="ds-text-b6">{featured.ai}</p>
             </div>
           )}
           <div className="badge-grid">
             {badges.map((b) => (
               <button key={b.id} type="button" className={`badge${b.earned ? '' : ' is-locked'}`} onClick={() => setOpen(open === b.id ? null : b.id)} aria-expanded={open === b.id}>
-                <span className="badge__emoji" aria-hidden>{b.earned ? b.emoji : '🔒'}</span>
+                <span className="badge__emoji" aria-hidden><EmojiIcon emoji={b.earned ? b.emoji : '🔒'} size={36} /></span>
                 <span className="ds-text-b5">{b.title}</span>
                 {open === b.id && <span className="badge__desc ds-text-b6">{b.desc}</span>}
               </button>
