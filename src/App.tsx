@@ -15,7 +15,7 @@ import {
 } from './design-system/components';
 import { colors, radius, shadow, spacing, typography } from './design-system/tokens';
 import './showcase.css';
-import { DuoApp, HomeScreen, MatchScreen, ProfileScreen } from './screens';
+import { ChatScreen, DuoApp, HomeScreen, LessonScreen, MatchScreen, ProfileScreen, SplashScreen } from './screens';
 
 import spain from './assets/flags/spain.webp';
 import france from './assets/flags/france.webp';
@@ -67,6 +67,9 @@ export default function App() {
             <MatchScreen />
             <span className="ds-text-b5 screens-col__label">소개팅 · 스와이프 매칭 (카드를 끌어 보세요)</span>
           </div>
+          <div className="screens-col"><LessonScreen /><span className="ds-text-b5 screens-col__label">문제 풀이</span></div>
+          <div className="screens-col"><ChatScreen /><span className="ds-text-b5 screens-col__label">파트너 채팅</span></div>
+          <div className="screens-col"><SplashScreen /><span className="ds-text-b5 screens-col__label">스플래시</span></div>
         </div>
       )}
       {view === 'system' && (<>

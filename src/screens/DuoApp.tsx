@@ -4,8 +4,10 @@ import { HomeScreen } from './HomeScreen';
 import { MatchScreen } from './MatchScreen';
 import { ProfileScreen } from './ProfileScreen';
 import { SplashScreen } from './SplashScreen';
+import { LessonScreen } from './LessonScreen';
+import { ChatScreen } from './ChatScreen';
 
-type Frame = 'Splash' | 'Home' | 'Profile' | 'Match';
+type Frame = 'Splash' | 'Home' | 'Profile' | 'Lesson' | 'Match' | 'Chat';
 const SPLASH_MS = 1900;
 const FADE_MS = 350;
 
@@ -30,9 +32,11 @@ export function DuoApp({ onFrame }: { onFrame?: (frame: Frame) => void }) {
   return (
     <div className="app-stage" key={frame} data-frame={frame}>
       {frame === 'Splash' && <SplashScreen leaving={leaving} />}
-      {frame === 'Home' && <HomeScreen onNavigate={go} />}
+      {frame === 'Home' && <HomeScreen onNavigate={go} onStartLesson={() => setFrame('Lesson')} />}
       {frame === 'Profile' && <ProfileScreen onNavigate={go} />}
-      {frame === 'Match' && <MatchScreen onBack={() => setFrame('Home')} />}
+      {frame === 'Lesson' && <LessonScreen onClose={() => setFrame('Home')} />}
+      {frame === 'Match' && <MatchScreen onBack={() => setFrame('Home')} onMatch={() => setFrame('Chat')} />}
+      {frame === 'Chat' && <ChatScreen onBack={() => setFrame('Match')} />}
     </div>
   );
 }

@@ -189,7 +189,7 @@ function ProfileCard({ p }: { p: MatchProfile }) {
 }
 
 /** 소개팅 UX — 한 명씩 카드를 넘기며 매칭 상대를 찾는 화면 */
-export function MatchScreen({ profiles = MATCH_PROFILES, onBack }: { profiles?: MatchProfile[]; onBack?: () => void }) {
+export function MatchScreen({ profiles = MATCH_PROFILES, onBack, onMatch }: { profiles?: MatchProfile[]; onBack?: () => void; onMatch?: () => void }) {
   const [index, setIndex] = useState(0);
   const [drag, setDrag] = useState({ x: 0, y: 0, active: false });
   const [exit, setExit] = useState<Dir | null>(null);
@@ -210,6 +210,7 @@ export function MatchScreen({ profiles = MATCH_PROFILES, onBack }: { profiles?: 
       if (dir === 'like') {
         setLiked((l) => [...l, current.id]);
         setToast({ id: Date.now(), text: `${current.name}에게 인사를 보냈어요` });
+        onMatch?.();
       }
       setIndex((i) => i + 1);
       setExit(null);
