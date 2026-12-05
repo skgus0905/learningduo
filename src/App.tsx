@@ -16,7 +16,7 @@ import {
 import { colors, radius, shadow, spacing, typography } from './design-system/tokens';
 import './showcase.css';
 import { AppProvider, BoardScreen, ChatScreen, DuoApp, HomeScreen, LessonScreen, MatchScreen, ProfileScreen, RoadmapScreen } from './screens';
-import { DEFAULT_ME, recommend } from './screens/data';
+import { CHARACTERS, DEFAULT_ME, recommend } from './screens/data';
 
 import spain from './assets/flags/spain.svg';
 import france from './assets/flags/france.svg';
@@ -208,8 +208,9 @@ function Showcase({ initialView }: { initialView: 'screens' | 'system' }) {
 
           <div className="sc-phone">
             <ProfileHeader
-              name="Sam"
-              username="@Sam315105"
+              name={DEFAULT_ME.name}
+              username={DEFAULT_ME.handle}
+              characterSrc={CHARACTERS[DEFAULT_ME.character].src}
               joined="Joined December 2024"
               courseFlagSrc={france}
               extraCourses={5}
