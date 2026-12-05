@@ -1,7 +1,14 @@
 import './screens.css';
+import './flow.css';
 export * from './HomeScreen';
-export * from './ProfileScreen';
+export * from './Profile';
 export * from './PhoneFrame';
 export * from './MatchScreen';
 export * from './SplashScreen';
 export * from './DuoApp';
+export * from './app-state';
+export * from './Chat';
+export * from './Board';
+export * from './Lesson';
+export * from './Roadmap';
+export * from './More';

@@ -17,7 +17,7 @@ const ICONS: Record<Exclude<PathNodeType, 'chest'>, JSX.Element> = {
     <svg width="38" height="36" viewBox="0 0 38 36" aria-hidden>
       <path
         d="M19 2.5l4.7 9.6 10.6 1.5-7.7 7.4 1.8 10.5L19 26.1l-9.4 5 1.8-10.5-7.7-7.4 10.6-1.5z"
-        fill="#fff" stroke="#fff" strokeWidth="3" strokeLinejoin="round"
+        fill="#fff" stroke="#fff" strokeWidth="3" strokeLinejoin="round" style={{ filter: 'drop-shadow(0 2px 0 rgba(0,0,0,.14))' }}
       />
     </svg>
   ),
@@ -45,14 +45,63 @@ const ICONS: Record<Exclude<PathNodeType, 'chest'>, JSX.Element> = {
   ),
 };
 
+/** START 스탬프를 둘러싼 게이지. 타원 모양이에요. */
+const RING = { w: 116, h: 104, rx: 54, ry: 48, stroke: 8, gap: 12 };
+
+function ringPaths() {
+  const { w, h, rx, ry, gap } = RING;
+  const cx = w / 2, cy = h / 2;
+  const sx = rx * Math.sin((gap * Math.PI) / 180), cyy = ry * Math.cos((gap * Math.PI) / 180);
+  const f = (n: number) => n.toFixed(2);
+  return {
+    /** 오른쪽 반 (친구) — 위에서 아래로 */
+    right: `M${f(cx + sx)} ${f(cy - cyy)} A${rx} ${ry} 0 0 1 ${f(cx + sx)} ${f(cy + cyy)}`,
+    /** 왼쪽 반 (나) — 위에서 아래로 */
+    left: `M${f(cx - sx)} ${f(cy - cyy)} A${rx} ${ry} 0 0 0 ${f(cx - sx)} ${f(cy + cyy)}`,
+    /** 한 바퀴 (혼자 할 때) — 위에서 시작해 시계 방향 */
+    full: `M${cx} ${cy - ry} A${rx} ${ry} 0 1 1 ${cx} ${cy + ry} A${rx} ${ry} 0 1 1 ${cx} ${cy - ry}`,
+  };
+}
+
+function Arc({ d, value, color }: { d: string; value: number; color: string }) {
+  return (
+    <>
+      <path d={d} pathLength={100} fill="none" stroke="#e5e5e5" strokeWidth={RING.stroke} strokeLinecap="round" />
+      {value > 0 && (
+        <path d={d} pathLength={100} fill="none" stroke={color} strokeWidth={RING.stroke} strokeLinecap="round"
+          strokeDasharray={`${Math.min(1, value) * 100} 100`} />
+      )}
+    </>
+  );
+}
+
+function StampRing({ me, friend }: { me: number; friend?: number }) {
+  const d = ringPaths();
+  return (
+    <svg className="ds-stamp__ring" width={RING.w} height={RING.h} viewBox={`0 0 ${RING.w} ${RING.h}`} aria-hidden>
+      {friend === undefined ? (
+        <Arc d={d.full} value={me} color="var(--color-beetle-300)" />
+      ) : (
+        <>
+          <Arc d={d.left} value={me} color="var(--color-feather-green-600)" />
+          <Arc d={d.right} value={friend} color="var(--color-beetle-300)" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 export interface LearningPathProps {
   nodes: PathNode[];
   startLabel?: string;
+  /** 내 진행도 (0~1) */
   progress?: number;
+  /** 친구 진행도 (0~1). 넘기면 START 노드가 왼쪽(나) · 오른쪽(친구)으로 나뉘어 함께 하는 미션이 돼요. */
+  partnerProgress?: number;
   onStart?: () => void;
 }
 
-export function LearningPath({ nodes, startLabel = '시작', progress = 0.12, onStart }: LearningPathProps) {
+export function LearningPath({ nodes, startLabel = '시작', progress = 0.12, partnerProgress, onStart }: LearningPathProps) {
   return (
     <div className="ds-path">
       {nodes.map((n, i) => {
@@ -62,10 +111,23 @@ export function LearningPath({ nodes, startLabel = '시작', progress = 0.12, on
             {n.type === 'start' && (
               <div className="ds-path__start">
                 <span className="ds-path__tip ds-text-h7">{startLabel}</span>
-                <span className="ds-path__ring" style={{ ['--p' as string]: progress } as React.CSSProperties}>
-                  <button type="button" className="ds-path__node ds-path__node--active" onClick={onStart} aria-label="레슨 시작">
-                    {ICONS.start}
+                <span className="ds-stamp__wrap">
+                  <StampRing me={progress} friend={partnerProgress} />
+                  <button
+                    type="button"
+                    className={`ds-stamp${partnerProgress === undefined ? '' : ' ds-stamp--duo'}`}
+                    onClick={onStart}
+                    aria-label={partnerProgress === undefined ? '레슨 시작' : '친구와 함께 레슨 시작'}
+                  >
+                    <span className="ds-stamp__lip" />
+                    <span className="ds-stamp__face">{ICONS.start}</span>
                   </button>
+                  {partnerProgress !== undefined && (
+                    <>
+                      <span className="ds-path__who ds-path__who--me ds-text-b7">나</span>
+                      <span className="ds-path__who ds-path__who--friend ds-text-b7">친구</span>
+                    </>
+                  )}
                 </span>
               </div>
             )}

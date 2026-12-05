@@ -1,90 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { Button, ProgressBar } from '../design-system/components';
-import { PhoneFrame } from './PhoneFrame';
-import france from '../assets/flags/france.webp';
-import spain from '../assets/flags/spain.webp';
+import { PhoneFrame, currentScale } from './PhoneFrame';
+import { CHARACTERS, GOALS, KOREAN_FLAG, LANGS, levelTitle, type ScoredProfile } from './data';
 import arrowBack from '../assets/icons/arrow-back.svg';
 import streakIcon from '../assets/icons/streak.svg';
-import boy from '../assets/illustrations/boy.svg';
-import man from '../assets/illustrations/man.svg';
-import cat from '../assets/illustrations/cat.svg';
 import duo from '../assets/illustrations/duo.webp';
-
-/** 한 명의 매칭 후보 — 카드 한 장에 들어가는 모든 정보 */
-export interface MatchProfile {
-  id: string;
-  name: string;
-  age: number;
-  nationality: string;
-  nativeLanguage: string;
-  /** 듀오링고 스타일 캐릭터 일러스트 */
-  character: string;
-  streakDays: number;
-  learning: { language: string; flag: string; level: string; progress: number };
-  goal: string;
-  /** AI가 써 준 자기소개 */
-  aiIntro: string;
-}
-
-export const MATCH_PROFILES: MatchProfile[] = [
-  {
-    id: 'haneul',
-    name: 'Haneul',
-    age: 24,
-    nationality: 'South Korea',
-    nativeLanguage: 'Korean',
-    character: boy,
-    streakDays: 21,
-    learning: { language: 'French', flag: france, level: 'A2 · Elementary', progress: 40 },
-    goal: 'Order food in Paris and hold a small talk by spring',
-    aiIntro:
-      'Design student who loves café hopping and French films. Studies 15 minutes every morning and is looking for a partner to practise ordering food and everyday chat.',
-  },
-  {
-    id: 'marco',
-    name: 'Marco',
-    age: 27,
-    nationality: 'Italy',
-    nativeLanguage: 'Italian',
-    character: man,
-    streakDays: 63,
-    learning: { language: 'Spanish', flag: spain, level: 'B1 · Intermediate', progress: 65 },
-    goal: 'Chat with my girlfriend’s family without switching to English',
-    aiIntro:
-      'Chef who talks with his hands and studies on the night train. Happy to trade cooking vocabulary for pronunciation tips, and always up for a ten-minute voice chat.',
-  },
-  {
-    id: 'mia',
-    name: 'Mia',
-    age: 22,
-    nationality: 'Japan',
-    nativeLanguage: 'Japanese',
-    character: cat,
-    streakDays: 8,
-    learning: { language: 'French', flag: france, level: 'A1 · Beginner', progress: 20 },
-    goal: 'Read a French picture book out loud without looking anything up',
-    aiIntro:
-      'Illustrator who keeps a sketchbook of new words. A gentle, patient learner who wants a friendly partner to practise greetings and share little drawings.',
-  },
-  {
-    id: 'leo',
-    name: 'Leo',
-    age: 26,
-    nationality: 'Mexico',
-    nativeLanguage: 'Spanish',
-    character: duo,
-    streakDays: 112,
-    learning: { language: 'French', flag: france, level: 'B2 · Upper-intermediate', progress: 80 },
-    goal: 'Pass the DELF B2 exam and move to Montréal next year',
-    aiIntro:
-      'Backend developer who never breaks a streak. Looking for a serious partner for weekly mock conversations, and offers Spanish practice in return.',
-  },
-];
 
 type Dir = 'like' | 'nope';
 const SWIPE_DISTANCE = 90; // 이만큼 끌면 넘어간 것으로 처리
 const EXIT_MS = 280;
+const LEVEL_PROGRESS = { A1: 15, A2: 35, B1: 55, B2: 75, C1: 92 } as const;
 
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 
@@ -137,19 +63,19 @@ function HeartIcon() {
 }
 
 /** 카드 한 장 (맨 위 카드는 드래그, 뒤 카드는 살짝 보이기만) */
-function ProfileCard({ p }: { p: MatchProfile }) {
+function ProfileCard({ p }: { p: ScoredProfile }) {
   return (
     <>
       <div className="match-card__hero">
-        <span className="match-chip">
-          <GlobeIcon />
-          <span className="ds-text-h8">{p.nationality}</span>
+        <span className="match-chip match-chip--score">
+          <SparkleIcon />
+          <span className="ds-text-h8">{p.score}% 일치</span>
         </span>
         <span className="match-chip match-chip--streak">
           <img src={streakIcon} width={14} height={16} alt="" />
           <span className="ds-text-h8">{p.streakDays}</span>
         </span>
-        <img className="match-card__character" src={p.character} alt={`${p.name}의 캐릭터`} draggable={false} />
+        <img className="match-card__character" src={CHARACTERS[p.character].src} alt={`${p.name}의 캐릭터`} draggable={false} />
       </div>
       <div className="match-card__info">
         <div className="match-card__name">
@@ -157,29 +83,34 @@ function ProfileCard({ p }: { p: MatchProfile }) {
           <span>{p.age}</span>
         </div>
         <p className="match-card__meta">
-          {p.nationality} · Native: {p.nativeLanguage}
+          <GlobeIcon /> {p.nationality} · 모국어 {LANGS[p.nativeLanguage].ko}
         </p>
         <div className="match-learning">
-          <img src={p.learning.flag} width={36} height={28} alt="" draggable={false} />
+          <img src={KOREAN_FLAG} width={36} height={30} alt="" draggable={false} />
           <div className="match-learning__body">
             <div className="match-learning__row">
-              <b>Learning {p.learning.language}</b>
-              <span>{p.learning.level}</span>
+              <b>한국어를 배우는 중</b>
+              <span>{levelTitle(p.levelKo).split(' · ')[1]}</span>
             </div>
-            <ProgressBar value={p.learning.progress} />
+            <ProgressBar value={LEVEL_PROGRESS[p.levelKo]} />
           </div>
+        </div>
+        <div className="match-chips">
+          {p.interests.map((i) => (
+            <span key={i} className={`chip ds-text-b5${p.sharedInterests.includes(i) ? ' chip--shared' : ''}`}>{i}</span>
+          ))}
         </div>
         <div className="match-goal">
           <GoalIcon />
           <div>
-            <small>GOAL</small>
-            <p>{p.goal}</p>
+            <small>목표{p.goalMatch ? ` · ${GOALS.find((g) => g.key === p.goal)!.title}` : ''}</small>
+            <p>{p.goalText}</p>
           </div>
         </div>
         <div className="match-ai">
           <div className="match-ai__label">
             <SparkleIcon />
-            <small>AI INTRO</small>
+            <small>AI 소개</small>
           </div>
           <p>{p.aiIntro}</p>
         </div>
@@ -189,13 +120,11 @@ function ProfileCard({ p }: { p: MatchProfile }) {
 }
 
 /** 소개팅 UX — 한 명씩 카드를 넘기며 매칭 상대를 찾는 화면 */
-export function MatchScreen({ profiles = MATCH_PROFILES, onBack }: { profiles?: MatchProfile[]; onBack?: () => void }) {
+export function MatchScreen({ profiles, onRequest, onBack }: { profiles: ScoredProfile[]; onRequest: (p: ScoredProfile) => void; onBack?: () => void }) {
   const [index, setIndex] = useState(0);
   const [drag, setDrag] = useState({ x: 0, y: 0, active: false });
   const [exit, setExit] = useState<Dir | null>(null);
-  const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
-  const [liked, setLiked] = useState<string[]>([]);
-  const start = useRef<{ x: number; y: number } | null>(null);
+    const start = useRef<{ x: number; y: number } | null>(null);
   const timer = useRef<number>();
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -208,8 +137,9 @@ export function MatchScreen({ profiles = MATCH_PROFILES, onBack }: { profiles?: 
     setExit(dir);
     timer.current = window.setTimeout(() => {
       if (dir === 'like') {
-        setLiked((l) => [...l, current.id]);
-        setToast({ id: Date.now(), text: `${current.name}에게 인사를 보냈어요` });
+        // 듀오 신청 → 대기 화면으로
+        onRequest(current);
+        return;
       }
       setIndex((i) => i + 1);
       setExit(null);
@@ -225,7 +155,8 @@ export function MatchScreen({ profiles = MATCH_PROFILES, onBack }: { profiles?: 
   };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     if (!start.current) return;
-    setDrag({ x: e.clientX - start.current.x, y: (e.clientY - start.current.y) * 0.3, active: true });
+    const k = currentScale();
+    setDrag({ x: (e.clientX - start.current.x) / k, y: ((e.clientY - start.current.y) / k) * 0.3, active: true });
   };
   const onUp = () => {
     if (!start.current) return;
@@ -254,13 +185,14 @@ export function MatchScreen({ profiles = MATCH_PROFILES, onBack }: { profiles?: 
             </button>
           )}
           <div className="match__title">
-            <h1 className="ds-text-h3">Find your partner</h1>
-            <p className="ds-text-b6">Swipe to meet learners like you</p>
+            <h1 className="ds-text-h3">듀오 찾기</h1>
+            <p className="ds-text-b6">목표와 관심사가 잘 맞는 순서예요</p>
           </div>
           <Button variant="icon" aria-label="필터" icon={<FilterIcon />} />
         </header>
 
         <div className="match__stack" tabIndex={0} onKeyDown={onKey} aria-label="매칭 카드. 좌우 방향키로 넘길 수 있어요">
+          <div className="match__deck">
           {next && (
             <article
               key={next.id}
@@ -286,17 +218,19 @@ export function MatchScreen({ profiles = MATCH_PROFILES, onBack }: { profiles?: 
               onPointerCancel={onUp}
             >
               <ProfileCard p={current} />
-              <span className="match-stamp match-stamp--like" style={{ opacity: dir === 'like' ? progress : 0 }}>SAY HI</span>
-              <span className="match-stamp match-stamp--nope" style={{ opacity: dir === 'nope' ? progress : 0 }}>SKIP</span>
+              <span className="match-stamp match-stamp--like" style={{ opacity: dir === 'like' ? progress : 0 }}>듀오 신청</span>
+              <span className="match-stamp match-stamp--nope" style={{ opacity: dir === 'nope' ? progress : 0 }}>건너뛰기</span>
             </article>
-          ) : (
+          ) : null}
+          </div>
+          {!current && (
             <div className="match-empty">
               <img src={duo} width={140} alt="" />
-              <h2 className="ds-text-h3">You’ve met everyone for today</h2>
+              <h2 className="ds-text-h3">오늘 추천은 여기까지예요</h2>
               <p className="ds-text-b6">
-                {liked.length > 0 ? `${liked.length}명에게 인사를 보냈어요. 답장을 기다려 봐요!` : '내일 새로운 학습 파트너가 도착해요.'}
+                내일 새로운 학습 파트너가 도착해요. 처음부터 다시 볼 수도 있어요.
               </p>
-              <Button onClick={() => { setIndex(0); setLiked([]); }}>START OVER</Button>
+              <Button onClick={() => setIndex(0)}>다시 보기</Button>
             </div>
           )}
         </div>
@@ -307,17 +241,16 @@ export function MatchScreen({ profiles = MATCH_PROFILES, onBack }: { profiles?: 
               <button type="button" className="match-action__btn match-action__btn--skip" aria-label="건너뛰기" onClick={() => commit('nope')}>
                 <CrossIcon />
               </button>
-              <span className="match-action__label match-action__label--skip">SKIP</span>
+              <span className="match-action__label match-action__label--skip">건너뛰기</span>
             </div>
             <div className="match-action">
-              <button type="button" className="match-action__btn match-action__btn--hi" aria-label="인사하기" onClick={() => commit('like')}>
+              <button type="button" className="match-action__btn match-action__btn--hi" aria-label="듀오 신청" onClick={() => commit('like')}>
                 <HeartIcon />
               </button>
-              <span className="match-action__label match-action__label--hi">SAY HI</span>
+              <span className="match-action__label match-action__label--hi">듀오 신청</span>
             </div>
           </div>
         )}
-        {toast && <div key={toast.id} className="screen__toast ds-text-h8">{toast.text}</div>}
       </div>
     </PhoneFrame>
   );

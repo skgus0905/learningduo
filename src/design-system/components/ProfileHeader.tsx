@@ -10,6 +10,9 @@ export interface ProfileHeaderProps {
   extraCourses?: number;
   following: number;
   followers: number;
+  /** 내 AI 캐릭터 (넘기면 커버 위에 크게 보여요) */
+  characterSrc?: string;
+  nationality?: string;
   onSettings?: () => void;
 }
 
@@ -21,11 +24,14 @@ export function ProfileHeader({
   extraCourses = 0,
   following,
   followers,
+  characterSrc,
+  nationality,
   onSettings,
 }: ProfileHeaderProps) {
   return (
     <section className="ds-profile">
-      <div className="ds-profile__cover" style={{ backgroundImage: `url(${cover})` }}>
+      <div className="ds-profile__cover" style={characterSrc ? undefined : { backgroundImage: `url(${cover})` }}>
+        {characterSrc && <span className="ds-profile__character"><img src={characterSrc} alt="내 캐릭터" /></span>}
         <button type="button" className="ds-profile__settings" onClick={onSettings} aria-label="설정">
           <img src={settings} width={31} height={31} alt="" />
         </button>
@@ -36,6 +42,7 @@ export function ProfileHeader({
           {username}
           <span className="ds-profile__dot" aria-hidden>•</span>
           {joined}
+          {nationality && <><span className="ds-profile__dot" aria-hidden>•</span>{nationality}</>}
         </span>
       </div>
       <div className="ds-profile__stats">

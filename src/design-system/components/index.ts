@@ -13,3 +13,4 @@ export * from './DuoSpeech';
 export * from './ProfileHeader';
 export * from './TopStatBar';
 export * from './LearningPath';
+export * from './PartnerStatBar';
