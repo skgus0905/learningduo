@@ -1,7 +1,7 @@
 import france from '../assets/flags/france.svg';
 import spain from '../assets/flags/spain.svg';
 import boy from '../assets/illustrations/boy.svg';
-import man from '../assets/illustrations/man.svg';
+import professor from '../assets/illustrations/professor.png';
 import cat from '../assets/illustrations/cat.svg';
 import duo from '../assets/illustrations/duo.svg';
 
@@ -21,7 +21,7 @@ const FLAG = {
 export type CharKey = 'boy' | 'man' | 'cat' | 'duo';
 export const CHARACTERS: Record<CharKey, { src: string; label: string }> = {
   boy: { src: boy, label: '활발한 친구' },
-  man: { src: man, label: '차분한 어른' },
+  man: { src: professor, label: '교수님' },
   cat: { src: cat, label: '느긋한 고양이' },
   duo: { src: duo, label: '듀오' },
 };
@@ -178,12 +178,12 @@ export interface Me {
   bio: string;
 }
 export const DEFAULT_ME: Me = {
-  name: '나현',
-  handle: '@nahyun_duo',
+  name: '교수님',
+  handle: '@professor_duo',
   learn: 'fr',
   level: 'A1',
   target: 'B1',
-  character: 'boy',
+  character: 'man',
   interests: ['🎬 영화', '☕ 카페', '✍️ 글쓰기', '✈️ 여행'],
   tone: TONES[0],
   goal: 'movie',
