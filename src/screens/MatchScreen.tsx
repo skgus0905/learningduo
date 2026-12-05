@@ -5,6 +5,7 @@ import { PhoneFrame, currentScale } from './PhoneFrame';
 import { CHARACTERS, KOREAN_FLAG, LANGS, levelTitle, type ScoredProfile } from './data';
 import arrowBack from '../assets/icons/arrow-back.svg';
 import duo from '../assets/illustrations/duo.svg';
+import { InterestLabel } from './EmojiIcon';
 
 type Dir = 'like' | 'nope';
 const SWIPE_DISTANCE = 90; // 이만큼 끌면 넘어간 것으로 처리
@@ -74,7 +75,7 @@ function ProfileCard({ p }: { p: ScoredProfile }) {
         </div>
         <div className="match-chips">
           {chips.map((i) => (
-            <span key={i} className={`chip ds-text-b5${p.sharedInterests.includes(i) ? ' chip--shared' : ''}`}>{i}</span>
+            <span key={i} className={`chip ds-text-b5${p.sharedInterests.includes(i) ? ' chip--shared' : ''}`}><InterestLabel value={i} /></span>
           ))}
         </div>
         <div className="match-ai">

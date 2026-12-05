@@ -7,6 +7,7 @@ import {
   type CharKey, type LevelKey,
 } from './data';
 import logos from '../assets/splash/logos.svg';
+import { EmojiIcon, InterestLabel } from './EmojiIcon';
 
 /**
  * 온보딩 (스플래시 다음)
@@ -214,7 +215,7 @@ export function ProfileCard() {
       <div className="pcard__hero"><img src={CHARACTERS[me.character].src} alt="" /></div>
       <div className="pcard__body">
         <h3 className="ds-text-h3">{me.name}</h3>
-        <div className="pcard__chips">{me.interests.map((i) => <span key={i} className="chip ds-text-b5">{i}</span>)}</div>
+        <div className="pcard__chips">{me.interests.map((i) => <span key={i} className="chip ds-text-b5"><InterestLabel value={i} /></span>)}</div>
         <dl className="pcard__rows">
           <div><dt className="ds-text-b7">말투</dt><dd className="ds-text-b6">{me.tone}</dd></div>
           <div><dt className="ds-text-b7">목표</dt><dd className="ds-text-b6">{GOALS.find((g) => g.key === me.goal)!.title}</dd></div>
@@ -266,7 +267,7 @@ function InterestStep({ progress, onLeading, next }: P) {
     >
       <div className="chips-pick">
         {INTERESTS.map((i) => (
-          <button key={i} type="button" className={`chip-pick ds-text-h7${me.interests.includes(i) ? ' is-on' : ''}`} aria-pressed={me.interests.includes(i)} onClick={() => toggle(i)}>{i}</button>
+          <button key={i} type="button" className={`chip-pick ds-text-h7${me.interests.includes(i) ? ' is-on' : ''}`} aria-pressed={me.interests.includes(i)} onClick={() => toggle(i)}><InterestLabel value={i} size={26} /></button>
         ))}
       </div>
     </StepScreen>
@@ -291,7 +292,7 @@ function GoalStep({ progress, onLeading, next }: P) {
   return (
     <StepScreen progress={progress} onLeading={onLeading} duo="상대와 어떤 이야기를 나누고 싶어요?" footer={<Button onClick={next}>계속하기</Button>}>
       <div className="step__list">
-        {GOALS.map((g) => <TextOption key={g.key} lead={<span className="text-option__emoji">{g.emoji}</span>} title={g.title} desc={g.desc} selected={me.goal === g.key} onSelect={() => patchMe({ goal: g.key })} />)}
+        {GOALS.map((g) => <TextOption key={g.key} lead={<span className="text-option__emoji"><EmojiIcon emoji={g.emoji} size={36} /></span>} title={g.title} desc={g.desc} selected={me.goal === g.key} onSelect={() => patchMe({ goal: g.key })} />)}
       </div>
     </StepScreen>
   );

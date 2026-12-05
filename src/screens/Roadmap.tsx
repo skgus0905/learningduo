@@ -1,6 +1,7 @@
 import { SubScreen } from './TabLayout';
 import { useApp } from './app-state';
 import { LANGS, levelTitle, speak } from './data';
+import { EmojiIcon, InterestLabel } from './EmojiIcon';
 
 /** 홈의 연두색 배너를 누르면 열리는 로드맵. 두 사람의 프로필과 채팅이 쌓일수록 AI가 계속 고쳐 써요. */
 export function RoadmapScreen({ onBack }: { onBack: () => void }) {
@@ -23,7 +24,7 @@ export function RoadmapScreen({ onBack }: { onBack: () => void }) {
   const units: { t: string; sub: string; state: 'done' | 'now' | 'open' | 'lock' }[] = [
     { t: '취향 물어보기', sub: lessonDone ? '표현 학습 완료 · 공동 미션 진행' : '표현 3개 + 공동 미션', state: unit1 },
     { t: '영화 이야기 이어가기', sub: missionDone ? 'AI가 대화를 보고 추가했어요' : '대화 결과에 따라 내용이 정해져요', state: missionDone ? 'open' : 'lock' },
-    { t: '카페에서 약속 잡기', sub: '두 사람의 관심사 ☕', state: 'lock' },
+    { t: '카페에서 약속 잡기', sub: '두 사람의 관심사 카페', state: 'lock' },
   ];
 
   return (
@@ -32,9 +33,9 @@ export function RoadmapScreen({ onBack }: { onBack: () => void }) {
         <section className="roadmap__sources">
           <p className="ds-text-b7 roadmap__eyebrow">ChatGPT가 이걸 읽고 만들었어요</p>
           <div className="roadmap__chips">
-            <span className="chip ds-text-b5">🙋 내 프로필 · {me.interests.slice(0, 2).join(' ')}</span>
-            <span className="chip ds-text-b5">👤 {pName}의 프로필 · {partner?.interests.slice(0, 2).join(' ')}</span>
-            <span className="chip ds-text-b5">💬 채팅 {chatCount}개</span>
+            <span className="chip ds-text-b5"><EmojiIcon emoji="🙋" size={18} /> 내 프로필 · {me.interests.slice(0, 2).map((i) => <span key={i}><InterestLabel value={i} size={16} /></span>)}</span>
+            <span className="chip ds-text-b5"><EmojiIcon emoji="👤" size={18} /> {pName}의 프로필 · {partner?.interests.slice(0, 2).map((i) => <span key={i}><InterestLabel value={i} size={16} /></span>)}</span>
+            <span className="chip ds-text-b5"><EmojiIcon emoji="💬" size={18} /> 채팅 {chatCount}개</span>
           </div>
         </section>
 
@@ -43,7 +44,7 @@ export function RoadmapScreen({ onBack }: { onBack: () => void }) {
           <ol className="roadmap__units">
             {units.map((u, i) => (
               <li key={u.t} className={`unit unit--${u.state}`}>
-                <span className="unit__badge ds-text-h8">{u.state === 'done' ? '✓' : u.state === 'lock' ? '🔒' : i + 1}</span>
+                <span className="unit__badge ds-text-h8">{u.state === 'done' ? '✓' : u.state === 'lock' ? <EmojiIcon emoji="🔒" size={20} /> : i + 1}</span>
                 <div className="unit__text">
                   <b className="ds-text-h5">Unit {i + 1} · {u.t}</b>
                   <span className="ds-text-b6">{u.sub}</span>
@@ -66,7 +67,7 @@ export function RoadmapScreen({ onBack }: { onBack: () => void }) {
           <h2 className="ds-text-h5">↻ 최근 반영된 것</h2>
           <ul>
             {log.map((l) => (
-              <li key={l.t} className="ds-text-b6"><span aria-hidden>{l.icon}</span><span>{l.t}</span></li>
+              <li key={l.t} className="ds-text-b6"><EmojiIcon emoji={l.icon} size={24} /><span>{l.t}</span></li>
             ))}
           </ul>
         </section>
@@ -91,7 +92,7 @@ export function GuideScreen({ onBack }: { onBack: () => void }) {
         <p className="ds-text-b3 guide__sub">{partner?.name ?? '듀오'}에게 바로 쓸 수 있는 표현이에요. 눌러서 들어 보세요.</p>
         {[...base, ...extra].map((e) => (
           <button key={e.t} type="button" className={`guide__item${e.open ? '' : ' is-locked'}`} disabled={!e.open} onClick={() => speak(e.t, me.learn)}>
-            <span className="guide__sound" aria-hidden>{e.open ? '🔊' : '🔒'}</span>
+            <span className="guide__sound" aria-hidden><EmojiIcon emoji={e.open ? '🔊' : '🔒'} size={24} /></span>
             <span className="guide__text">
               <b className="ds-text-h5">{e.open ? e.t : '레슨에서 배우면 열려요'}</b>
               <span className="ds-text-b6">{e.open ? e.ko : ''}</span>

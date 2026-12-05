@@ -4,6 +4,7 @@ import { StepScreen } from './Scaffold';
 import { useApp } from './app-state';
 import { LANGS, speak } from './data';
 import duo from '../assets/illustrations/duo.svg';
+import { EmojiIcon, InterestLabel } from './EmojiIcon';
 
 /**
  * 학습 화면 (홈의 START 스탬프를 누르면 들어와요)
@@ -61,7 +62,7 @@ export function LessonScreen({ onExit, onFinish }: { onExit: () => void; onFinis
           <p className="ds-text-b3">새 표현 2개를 {pName}에게 쓸 수 있게 됐어요. +15 XP</p>
           <section className="mission-card">
             <span className="ds-text-b7 mission-card__tag">함께 하는 미션</span>
-            <b className="ds-text-h4">🎬 {pName}이(가) 가장 좋아하는 영화 알아내기</b>
+            <b className="ds-text-h4"><EmojiIcon emoji="🎬" size={28} /> {pName}이(가) 가장 좋아하는 영화 알아내기</b>
             <p className="ds-text-b6">채팅에서 방금 배운 표현으로 물어보세요. 둘 다 끝내면 다음 유닛이 열려요.</p>
             <div className="mission-card__who">
               <span className="who who--me ds-text-b7">나 · 레슨 완료 ✓</span>
@@ -84,7 +85,7 @@ export function LessonScreen({ onExit, onFinish }: { onExit: () => void; onFinis
     checked === null || step === 0 ? undefined : (
       <div className={`feedback ${checked ? 'is-ok' : 'is-bad'}`}>
         <div>
-          <b className="ds-text-h5">{checked ? '정답이에요! 🎉' : '아쉬워요'}</b>
+          <b className="ds-text-h5">{checked ? <><EmojiIcon emoji="🎉" size={24} /> 정답이에요!</> : '아쉬워요'}</b>
           {!checked && <p className="ds-text-b6">{step === 1 ? `정답: ${CHOICES[0].ko}` : `정답: ${L.sentence.tokens.join(' ')}`}</p>}
         </div>
         <Button onClick={goNext}>계속하기</Button>
@@ -94,19 +95,19 @@ export function LessonScreen({ onExit, onFinish }: { onExit: () => void; onFinis
   return (
     <StepScreen progress={progress} type="close" onLeading={onExit} className="lesson" footer={footer} rawFooter={feedback}>
       <div className="lesson__body">
-        <span className="newword ds-text-b7"><i aria-hidden>✨</i> 새 표현</span>
+        <span className="newword ds-text-b7"><i aria-hidden><EmojiIcon emoji="✨" size={18} /></i> 새 표현</span>
 
         {step === 0 && (
           <>
             <h1 className="ds-text-h3 lesson__q">{pName}에게 이렇게 물어봐요</h1>
             <div className="phrase">
-              <button type="button" className="phrase__sound" aria-label="소리 듣기" onClick={() => speak(L.askMovie.t, me.learn)}>🔊</button>
+              <button type="button" className="phrase__sound" aria-label="소리 듣기" onClick={() => speak(L.askMovie.t, me.learn)}><EmojiIcon emoji="🔊" size={24} /></button>
               <span className="phrase__text">{L.askMovie.t}</span>
             </div>
             <p className="ds-text-h7 phrase__ko">“{L.askMovie.ko}”</p>
             <div className="why">
               <b className="ds-text-b7">왜 이 표현이에요?</b>
-              <p className="ds-text-b6">{pName}도 {interest}를 좋아해요. 취향을 묻는 질문은 친해지는 가장 빠른 첫걸음이에요.</p>
+              <p className="ds-text-b6">{pName}도 <InterestLabel value={interest} size={18} />를 좋아해요. 취향을 묻는 질문은 친해지는 가장 빠른 첫걸음이에요.</p>
             </div>
           </>
         )}
@@ -115,7 +116,7 @@ export function LessonScreen({ onExit, onFinish }: { onExit: () => void; onFinis
           <>
             <h1 className="ds-text-h3 lesson__q">알맞은 뜻을 고르세요</h1>
             <div className="phrase">
-              <button type="button" className="phrase__sound" aria-label="소리 듣기" onClick={() => speak(L.askMovie.t, me.learn)}>🔊</button>
+              <button type="button" className="phrase__sound" aria-label="소리 듣기" onClick={() => speak(L.askMovie.t, me.learn)}><EmojiIcon emoji="🔊" size={24} /></button>
               <span className="phrase__text">{L.askMovie.t}</span>
             </div>
             <div className="choices">
@@ -123,7 +124,7 @@ export function LessonScreen({ onExit, onFinish }: { onExit: () => void; onFinis
                 <button key={c.ko} type="button" disabled={checked !== null}
                   className={`choice${picked === i ? ' is-selected' : ''}${checked !== null && c.ok ? ' is-right' : ''}`}
                   aria-pressed={picked === i} onClick={() => setPicked(i)}>
-                  <span className="choice__emoji" aria-hidden>{c.emoji}</span>
+                  <span className="choice__emoji" aria-hidden><EmojiIcon emoji={c.emoji} size={52} /></span>
                   <span className="ds-text-b5">{c.ko}</span>
                 </button>
               ))}
