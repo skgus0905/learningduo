@@ -15,7 +15,7 @@ import {
 } from './design-system/components';
 import { colors, radius, shadow, spacing, typography } from './design-system/tokens';
 import './showcase.css';
-import { HomeScreen, ProfileScreen } from './screens';
+import { DuoApp, HomeScreen, MatchScreen, ProfileScreen } from './screens';
 
 import spain from './assets/flags/spain.webp';
 import france from './assets/flags/france.webp';
@@ -36,14 +36,23 @@ export default function App() {
   const [word, setWord] = useState('one');
   const [nav, setNav] = useState<NavKey>('home');
   const [progress, setProgress] = useState(30);
-  const [view, setView] = useState<'screens' | 'system'>('screens');
+  const [view, setView] = useState<'app' | 'screens' | 'system'>('app');
 
   return (
     <div className="sc">
       <div className="sc-tabs" role="tablist">
+        <button role="tab" aria-selected={view === 'app'} className={view === 'app' ? 'is-on' : ''} onClick={() => setView('app')}>앱 체험</button>
         <button role="tab" aria-selected={view === 'screens'} className={view === 'screens' ? 'is-on' : ''} onClick={() => setView('screens')}>화면 예시</button>
         <button role="tab" aria-selected={view === 'system'} className={view === 'system' ? 'is-on' : ''} onClick={() => setView('system')}>디자인 시스템</button>
       </div>
+      {view === 'app' && (
+        <div className="screens-row">
+          <div className="screens-col">
+            <DuoApp />
+            <span className="ds-text-b5 screens-col__label">Splash → Home · 아래 메뉴의 “연습”에서 스와이프 매칭</span>
+          </div>
+        </div>
+      )}
       {view === 'screens' && (
         <div className="screens-row">
           <div className="screens-col">
@@ -53,6 +62,10 @@ export default function App() {
           <div className="screens-col">
             <ProfileScreen />
             <span className="ds-text-b5 screens-col__label">프로필</span>
+          </div>
+          <div className="screens-col">
+            <MatchScreen />
+            <span className="ds-text-b5 screens-col__label">소개팅 · 스와이프 매칭 (카드를 끌어 보세요)</span>
           </div>
         </div>
       )}
