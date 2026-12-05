@@ -6,19 +6,9 @@ import { ProfileScreen } from './ProfileScreen';
 import { SplashScreen } from './SplashScreen';
 
 type Frame = 'Splash' | 'Home' | 'Profile' | 'Match';
-const SPLASH_MS = 1900;
-const FADE_MS = 350;
-
-/** 듀오링고 앱처럼: 켜면 Splash 프레임 → Home 프레임으로 넘어가고, 아래 메뉴로 화면을 오갑니다. */
+/** 듀오링고 앱처럼: 켜면 "스플래시" 프레임이 뜨고, 시작하기를 누르면 "홈" 프레임으로 넘어가요. 아래 메뉴로 화면을 오갑니다. */
 export function DuoApp({ onFrame }: { onFrame?: (frame: Frame) => void }) {
   const [frame, setFrame] = useState<Frame>('Splash');
-  const [leaving, setLeaving] = useState(false);
-
-  useEffect(() => {
-    const t1 = window.setTimeout(() => setLeaving(true), SPLASH_MS);
-    const t2 = window.setTimeout(() => setFrame('Home'), SPLASH_MS + FADE_MS);
-    return () => { window.clearTimeout(t1); window.clearTimeout(t2); };
-  }, []);
   useEffect(() => onFrame?.(frame), [frame, onFrame]);
 
   const go = (key: NavKey) => {
@@ -29,7 +19,7 @@ export function DuoApp({ onFrame }: { onFrame?: (frame: Frame) => void }) {
 
   return (
     <div className="app-stage" key={frame} data-frame={frame}>
-      {frame === 'Splash' && <SplashScreen leaving={leaving} />}
+      {frame === 'Splash' && <SplashScreen onStart={() => setFrame('Home')} onHaveAccount={() => setFrame('Home')} />}
       {frame === 'Home' && <HomeScreen onNavigate={go} />}
       {frame === 'Profile' && <ProfileScreen onNavigate={go} />}
       {frame === 'Match' && <MatchScreen onBack={() => setFrame('Home')} />}

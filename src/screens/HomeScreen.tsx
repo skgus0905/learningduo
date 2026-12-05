@@ -27,10 +27,10 @@ export function HomeScreen({ onNavigate }: { onNavigate?: (key: NavKey) => void 
       <div className="screen">
         <div className="screen__top">
           <TopStatBar courseFlagSrc={france} streakDays={1} gems={505} hearts={5} />
-          <SectionHeader eyebrow="섹션 1, 유닛 1" title="기본 표현 익히기" />
+          <SectionHeader eyebrow="SECTION 1, UNIT 1" title="상대방이랑 인사하기" />
         </div>
         <div className="screen__scroll">
-          <LearningPath nodes={NODES} onStart={() => setToast(true)} />
+          <LearningPath nodes={NODES} startLabel="START" progress={0.5} onStart={() => setToast(true)} />
         </div>
         {toast && (
           <div className="screen__toast ds-text-h7" role="status" onAnimationEnd={() => setToast(false)}>

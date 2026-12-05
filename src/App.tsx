@@ -49,7 +49,7 @@ export default function App() {
         <div className="screens-row">
           <div className="screens-col">
             <DuoApp />
-            <span className="ds-text-b5 screens-col__label">Splash → Home · 아래 메뉴의 “연습”에서 스와이프 매칭</span>
+            <span className="ds-text-b5 screens-col__label">스플래시 → 시작하기 → 홈 · 아래 메뉴의 “연습”에서 스와이프 매칭</span>
           </div>
         </div>
       )}

@@ -323,7 +323,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .ds-path__ring {
   display: inline-flex; padding: 9px; border-radius: 50%;
-  background: conic-gradient(#ffc800 calc(var(--p) * 360deg), #e5e5e5 0);
+  background: conic-gradient(#b86ef5 calc(var(--p) * 360deg), #e5e5e5 0);
 }
 .ds-path__ring > .ds-path__node { outline: 6px solid #fff; }
 .ds-path__mascot { position: absolute; top: 50%; left: 50%; transform: translate(calc(-50% + var(--mx, 0px)), -50%); }
