@@ -1,36 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
-import { Button, ProgressBar } from '../design-system/components';
+import { Button } from '../design-system/components';
 import { PhoneFrame, currentScale } from './PhoneFrame';
-import { CHARACTERS, GOALS, KOREAN_FLAG, LANGS, levelTitle, type ScoredProfile } from './data';
+import { CHARACTERS, KOREAN_FLAG, LANGS, levelTitle, type ScoredProfile } from './data';
 import arrowBack from '../assets/icons/arrow-back.svg';
-import streakIcon from '../assets/icons/streak.svg';
 import duo from '../assets/illustrations/duo.svg';
 
 type Dir = 'like' | 'nope';
 const SWIPE_DISTANCE = 90; // 이만큼 끌면 넘어간 것으로 처리
 const EXIT_MS = 280;
-const LEVEL_PROGRESS = { A1: 15, A2: 35, B1: 55, B2: 75, C1: 92 } as const;
+const MAX_CHIPS = 3;
 
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 
-function GlobeIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden>
-      <circle cx="9" cy="9" r="7.500" fill="none" stroke="#1cb0f6" strokeWidth="2" />
-      <path d="M1.500 9h15M9 1.500c2.500 2.200 2.500 12.800 0 15M9 1.500c-2.500 2.200-2.500 12.800 0 15" stroke="#1cb0f6" strokeWidth="1.600" fill="none" />
-    </svg>
-  );
-}
-function GoalIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden>
-      <circle cx="12" cy="12" r="9.500" fill="#fff" stroke="#ff4b4b" strokeWidth="2.500" />
-      <circle cx="12" cy="12" r="5" fill="#fff" stroke="#ff4b4b" strokeWidth="2.500" />
-      <circle cx="12" cy="12" r="1.800" fill="#ff4b4b" />
-    </svg>
-  );
-}
 function SparkleIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden>
@@ -64,6 +46,8 @@ function HeartIcon() {
 
 /** 카드 한 장 (맨 위 카드는 드래그, 뒤 카드는 살짝 보이기만) */
 function ProfileCard({ p }: { p: ScoredProfile }) {
+  // 겹치는 관심사를 먼저, 최대 3개만 보여줘요
+  const chips = [...p.sharedInterests, ...p.interests.filter((i) => !p.sharedInterests.includes(i))].slice(0, MAX_CHIPS);
   return (
     <>
       <div className="match-card__hero">
@@ -71,41 +55,27 @@ function ProfileCard({ p }: { p: ScoredProfile }) {
           <SparkleIcon />
           <span className="ds-text-h8">{p.score}% 일치</span>
         </span>
-        <span className="match-chip match-chip--streak">
-          <img src={streakIcon} width={14} height={16} alt="" />
-          <span className="ds-text-h8">{p.streakDays}</span>
-        </span>
         <img className="match-card__character" src={CHARACTERS[p.character].src} alt={`${p.name}의 캐릭터`} draggable={false} />
       </div>
       <div className="match-card__info">
-        <div className="match-card__name">
-          <h2>{p.name}</h2>
-          <span>{p.age}</span>
+        <div className="match-card__head">
+          <div className="match-card__name">
+            <h2>{p.name}</h2>
+            <span>{p.age}</span>
+          </div>
+          <p className="match-card__meta">{p.nationality} · 모국어 {LANGS[p.nativeLanguage].ko}</p>
         </div>
-        <p className="match-card__meta">
-          <GlobeIcon /> {p.nationality} · 모국어 {LANGS[p.nativeLanguage].ko}
-        </p>
         <div className="match-learning">
           <img src={KOREAN_FLAG} width={36} height={30} alt="" draggable={false} />
           <div className="match-learning__body">
-            <div className="match-learning__row">
-              <b>한국어를 배우는 중</b>
-              <span>{levelTitle(p.levelKo).split(' · ')[1]}</span>
-            </div>
-            <ProgressBar value={LEVEL_PROGRESS[p.levelKo]} />
+            <b>한국어 · {levelTitle(p.levelKo)}</b>
+            <small>{p.goalText}</small>
           </div>
         </div>
         <div className="match-chips">
-          {p.interests.map((i) => (
+          {chips.map((i) => (
             <span key={i} className={`chip ds-text-b5${p.sharedInterests.includes(i) ? ' chip--shared' : ''}`}>{i}</span>
           ))}
-        </div>
-        <div className="match-goal">
-          <GoalIcon />
-          <div>
-            <small>목표{p.goalMatch ? ` · ${GOALS.find((g) => g.key === p.goal)!.title}` : ''}</small>
-            <p>{p.goalText}</p>
-          </div>
         </div>
         <div className="match-ai">
           <div className="match-ai__label">

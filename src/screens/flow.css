@@ -296,3 +296,26 @@ button.more-row { cursor: pointer; }
 .more__logout { margin-top: 4px; }
 
 .more__scroll > *, .board__scroll > *, .profile__body > *, .roadmap__body > *, .guide > * { flex-shrink: 0; }
+
+/* ── 상대 프로필 카드: 정보를 4덩어리로 정리 (이름 / 배우는 언어+목표 / 관심사 / AI 소개) ── */
+.match-card__info { gap: 16px; padding: 18px 18px 20px; }
+.match-card__head { display: flex; flex-direction: column; gap: 4px; }
+.match-card__meta { margin: 0; }
+.match-learning { padding: 12px 14px; border: 2px solid #e5e5e5; border-radius: 16px; gap: 12px; }
+.match-learning__body { gap: 2px; }
+.match-learning__body b { font: 800 16px/22px var(--font-family-base); color: #4b4b4b; }
+.match-learning__body small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font: 700 13px/18px var(--font-family-base); color: #777; letter-spacing: 0; }
+.match-ai { padding: 12px 14px; }
+.match-ai p { -webkit-line-clamp: 2; }
+.match-card__hero { padding: 14px; }
+.match-card__info { word-break: keep-all; overflow-wrap: break-word; }
+/* 낮은 화면(작은 폰)에서는 AI 소개를 접어서 카드가 넘치지 않게 */
+@media (max-height: 720px) {
+  .match-card__info { gap: 12px; padding: 14px 16px 16px; }
+  .match-ai { display: none; }
+}
+
+/* 카드는 내용만큼만 차지하고(꽉 채우지 않아요) 세로 가운데에 놓여요. 위쪽 파란 영역이 멋대로 늘어나지 않아요 */
+.match__deck { max-height: none; }
+.match-card { align-self: center; max-height: 100%; }
+.match-card__hero { flex: 0 1 250px; min-height: 96px; }
