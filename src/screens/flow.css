@@ -159,11 +159,11 @@
 .lesson__body { display: flex; flex-direction: column; gap: 16px; }
 .lesson .step__body { padding-top: 8px; }
 .newword { display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; color: #ce82ff; letter-spacing: .04em; }
-.newword i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #ce82ff; font-style: normal; font-size: 13px; }
+.newword i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #f8efff; font-style: normal; font-size: 13px; }
 .lesson__q { margin: 0; color: #4b4b4b; }
 .phrase { display: flex; align-items: center; gap: 12px; }
-.phrase__sound { display: grid; place-items: center; flex-shrink: 0; width: 48px; height: 44px; border: 0; border-radius: 12px; background: var(--color-macaw-500); box-shadow: 0 4px 0 var(--color-macaw-600); font-size: 20px; cursor: pointer; }
-.phrase__sound:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--color-macaw-600); }
+.phrase__sound { display: grid; place-items: center; flex-shrink: 0; width: 48px; height: 44px; border: 0; border-radius: 12px; background: #ddf4ff; box-shadow: 0 4px 0 #84d8ff; cursor: pointer; }
+.phrase__sound:active { transform: translateY(3px); box-shadow: 0 1px 0 #84d8ff; }
 .phrase__text { color: #9f0aff; font: 800 22px/1.3 var(--font-family-base); text-decoration: underline dotted #ce82ff 3px; text-underline-offset: 6px; }
 .phrase__ko { margin: 0; color: #4b4b4b; }
 .why { padding: 14px; border: 2px solid #ead0ff; border-radius: 16px; background: #f8efff; color: #4b4b4b; }

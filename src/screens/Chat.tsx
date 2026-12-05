@@ -3,7 +3,7 @@ import type { NavKey } from '../design-system/components';
 import { TabLayout } from './TabLayout';
 import { useApp } from './app-state';
 import { CHARACTERS, KOREAN_FLAG, LANGS } from './data';
-import { EmojiIcon } from './EmojiIcon';
+import { EmojiIcon, InlineEmojiText } from './EmojiIcon';
 
 /** 채팅 — 레슨에서 배운 표현으로 상대에게 실제처럼 말해 보는 실습 */
 export function ChatScreen({ onNavigate, onStartLesson }: { onNavigate?: (key: NavKey) => void; onStartLesson?: () => void }) {
@@ -73,10 +73,10 @@ export function ChatScreen({ onNavigate, onStartLesson }: { onNavigate?: (key: N
         {messages.map((m) => (
           <div key={m.id} className={`msg msg--${m.from}`}>
             <button type="button" className="msg__bubble ds-text-h7" onClick={() => m.from === 'partner' && setKo(ko.includes(m.id) ? ko.filter((x) => x !== m.id) : [...ko, m.id])}>
-              {m.t}
+              <InlineEmojiText text={m.t} />
             </button>
             {m.from === 'partner' && (
-              <span className="msg__ko ds-text-b6">{ko.includes(m.id) ? m.ko : '눌러서 뜻 보기'}</span>
+              <span className="msg__ko ds-text-b6">{ko.includes(m.id) && m.ko ? <InlineEmojiText text={m.ko} /> : '눌러서 뜻 보기'}</span>
             )}
             {m.from === 'me' && m.tag && <span className="msg__tag ds-text-b7">{m.tag}</span>}
           </div>
