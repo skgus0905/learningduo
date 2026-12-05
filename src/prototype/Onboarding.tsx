@@ -1,4 +1,4 @@
-import { type PointerEvent, useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
 	Button,
 	ButtonFooter,
@@ -6,12 +6,11 @@ import {
 	TopNavProgress,
 } from "../design-system/components";
 import duo from "../assets/illustrations/duo.svg";
-import splashArt from "../assets/illustrations/splash-art.svg";
-import splashWordmark from "../assets/illustrations/splash-wordmark.svg";
+import { MatchScreen } from "../screens/MatchScreen";
+import { SplashScreen } from "../screens/SplashScreen";
 import {
 	COUNTRIES,
 	LEVELS,
-	PersonaProfile,
 	countryFlag,
 	type Partner,
 	type Persona,
@@ -21,40 +20,6 @@ import "./onboarding.css";
 
 export type { Partner, Persona } from "./Persona";
 
-const PARTNERS: Partner[] = [
-	{
-		id: "alex",
-		name: "Alex",
-		country: "CA",
-		level: "B1",
-		intro:
-			"저는 매일 아침 커피를 마시며 짧게 회화를 연습해요. 일상 이야기를 편하게 나눌 파트너와 함께하고 싶어요.",
-	},
-	{
-		id: "sofia",
-		name: "Sofía",
-		country: "MX",
-		level: "A2",
-		intro:
-			"영화와 드라마를 좋아해서 자주 나오는 표현을 익히고 있어요. 서로 좋아하는 작품을 추천하며 즐겁게 공부해요.",
-	},
-	{
-		id: "emma",
-		name: "Emma",
-		country: "AU",
-		level: "A1",
-		intro:
-			"여행 사진 찍는 걸 좋아해서 여행 회화를 꾸준히 연습하고 있어요. 틀려도 괜찮으니 서로 편하게 말하기 연습해요.",
-	},
-	{
-		id: "noah",
-		name: "Noah",
-		country: "GB",
-		level: "B2",
-		intro:
-			"요리와 음악을 좋아해서 새로운 문화 이야기를 듣는 게 즐거워요. 하루에 몇 문장씩이라도 꾸준히 대화를 이어가고 싶어요.",
-	},
-];
 const EMPTY_PERSONA: Persona = { name: "", country: "", level: "", intro: "" };
 const STEPS = [
 	["name", "이름", "이름을 알려주세요!"],
@@ -71,7 +36,7 @@ function PersonaField({
 }: {
 	field: Field;
 	value: string;
-	onChange: (value: string) => void;
+	onChange?: (value: string) => void;
 }) {
 	const label = STEPS.find(([key]) => field === key)?.[1];
 	const options =
@@ -94,13 +59,13 @@ function PersonaField({
 					required
 					maxLength={28}
 					value={value}
-					onChange={(event) => onChange(event.target.value)}
+					onChange={(event) => onChange?.(event.target.value)}
 				/>
 			) : (
 				<select
 					required
 					value={value}
-					onChange={(event) => onChange(event.target.value)}
+					onChange={(event) => onChange?.(event.target.value)}
 				>
 					<option value="" disabled>
 						선택해 주세요
@@ -175,6 +140,135 @@ export function PersonaEditor({
 	);
 }
 
+function PersonaSetup({
+	persona,
+	onChange,
+	anchor,
+	onPage,
+	onBack,
+	onComplete,
+}: {
+	persona: Persona;
+	onChange: (persona: Persona) => void;
+	anchor: number;
+	onPage: (anchor: number) => void;
+	onBack: () => void;
+	onComplete: () => void;
+}) {
+	const [starts, setStarts] = useState([0]);
+	const viewport = useRef<HTMLDivElement>(null);
+	const measure = useRef<HTMLDivElement>(null);
+	const page = useRef<HTMLElement>(null);
+
+	useLayoutEffect(() => {
+		const space = viewport.current;
+		const fields = measure.current;
+		if (!space || !fields) return;
+		const measurePages = () => {
+			if (!space.clientHeight) return;
+			const next = [0];
+			const rows = [...fields.children].map((row) =>
+				row.getBoundingClientRect(),
+			);
+			const bounds = fields.getBoundingClientRect();
+			const padding =
+				rows[0].top - bounds.top + bounds.bottom - rows[rows.length - 1].bottom;
+			let start = 0;
+			for (let i = 1; i < rows.length; i++) {
+				if (rows[i].bottom - rows[start].top + padding > space.clientHeight) {
+					next.push(i);
+					start = i;
+				}
+			}
+			setStarts((previous) =>
+				previous.join() === next.join() ? previous : next,
+			);
+		};
+		measurePages();
+		const observer = new ResizeObserver(measurePages);
+		observer.observe(space);
+		observer.observe(fields);
+		return () => observer.disconnect();
+	}, []);
+
+	const pageIndex = starts.findIndex(
+		(start, index) =>
+			anchor >= start && anchor < (starts[index + 1] ?? STEPS.length),
+	);
+	const start = starts[pageIndex];
+	const end = starts[pageIndex + 1] ?? STEPS.length;
+	const firstMissing = STEPS.findIndex(([field]) => !persona[field].trim());
+	const visibleEnd = firstMissing < 0 ? end : Math.min(end, firstMissing + 1);
+	const pageReady = STEPS.slice(start, end).every(([field]) =>
+		Boolean(persona[field].trim()),
+	);
+	const completed = STEPS.filter(([field]) => persona[field].trim()).length;
+	const promptIndex =
+		firstMissing < 0
+			? end - 1
+			: Math.max(start, Math.min(firstMissing, end - 1));
+
+	useEffect(() => {
+		page.current?.focus({ preventScroll: true });
+		viewport.current?.scrollTo(0, 0);
+	}, [anchor]);
+
+	return (
+		<section
+			className="onboarding onboarding__funnel"
+			ref={page}
+			tabIndex={-1}
+			aria-label="페르소나 설정"
+		>
+			<TopNavProgress
+				progress={(completed / STEPS.length) * 100}
+				onLeading={() =>
+					pageIndex > 0 ? onPage(starts[pageIndex - 1]) : onBack()
+				}
+			/>
+			<DuoSpeech>{STEPS[promptIndex][2]}</DuoSpeech>
+			<form
+				onSubmit={(event) => {
+					event.preventDefault();
+					if (!pageReady) return;
+					if (end < STEPS.length) onPage(end);
+					else if (completed === STEPS.length) onComplete();
+				}}
+			>
+				<div className="onboarding__field-window" ref={viewport}>
+					<div className="onboarding__form">
+						{STEPS.slice(start, visibleEnd).map(([field]) => (
+							<PersonaField
+								key={field}
+								field={field}
+								value={persona[field]}
+								onChange={(value) => onChange({ ...persona, [field]: value })}
+							/>
+						))}
+					</div>
+					{/* Reserve room for the level description before that select is filled. */}
+					<fieldset className="onboarding__measure" disabled aria-hidden="true">
+						<div className="onboarding__form" ref={measure}>
+							{STEPS.map(([field]) => (
+								<PersonaField
+									key={field}
+									field={field}
+									value={field === "level" ? "B2" : ""}
+								/>
+							))}
+						</div>
+					</fieldset>
+				</div>
+				<ButtonFooter>
+					<Button type="submit" disabled={!pageReady}>
+						계속하기
+					</Button>
+				</ButtonFooter>
+			</form>
+		</section>
+	);
+}
+
 export function Onboarding({
 	onComplete,
 }: {
@@ -183,19 +277,14 @@ export function Onboarding({
 	const [screen, setScreen] = useState<
 		"splash" | "connecting" | "setup" | "discover" | "waiting" | "accepted"
 	>("splash");
-	const [step, setStep] = useState(0);
+	const [setupAnchor, setSetupAnchor] = useState(0);
 	const [persona, setPersona] = useState(EMPTY_PERSONA);
 	const [index, setIndex] = useState(0);
 	const [partner, setPartner] = useState<Partner>();
-	const swipe = useRef<{ x: number; y: number }>();
-	const [offset, setOffset] = useState(0);
 	const page = useRef<HTMLElement>(null);
-	const candidate = PARTNERS[index];
-	const [field, , prompt] = STEPS[step];
-
 	useEffect(() => {
-		if (screen !== "splash") page.current?.focus();
-	}, [screen, step]);
+		if (screen === "waiting" || screen === "accepted") page.current?.focus();
+	}, [screen]);
 
 	useEffect(() => {
 		if (screen === "waiting") {
@@ -208,56 +297,12 @@ export function Onboarding({
 		}
 	}, [screen, partner, persona, onComplete]);
 
-	function apply() {
-		if (!candidate) return;
-		setPartner(candidate);
-		setScreen("waiting");
-	}
-
-	function clearSwipe() {
-		swipe.current = undefined;
-		setOffset(0);
-	}
-
-	function finishSwipe(event: PointerEvent<HTMLElement>) {
-		const start = swipe.current;
-		clearSwipe();
-		if (!start) return;
-		const dx = event.clientX - start.x;
-		if (Math.abs(dx) < 60 || Math.abs(dx) <= Math.abs(event.clientY - start.y))
-			return;
-		if (dx > 0) apply();
-		else setIndex(index + 1);
-	}
-
 	if (screen === "splash")
 		return (
-			<section className="onboarding onboarding--splash">
-				<div className="onboarding__splash-art">
-					<img src={splashArt} alt="" width="232" height="232" />
-				</div>
-				<div className="onboarding__splash-brand">
-					<img
-						src={splashWordmark}
-						alt="duolingo × ChatGPT"
-						width="293"
-						height="38"
-					/>
-					<p>더욱 개인화된 듀오링고를 즐겨보세요!</p>
-				</div>
-				<div className="onboarding__actions">
-					<Button type="button" onClick={() => setScreen("connecting")}>
-						시작하기
-					</Button>
-					<Button
-						type="button"
-						variant="secondary"
-						onClick={() => setScreen("setup")}
-					>
-						이미 계정이 있어요
-					</Button>
-				</div>
-			</section>
+			<SplashScreen
+				onStart={() => setScreen("connecting")}
+				onHaveAccount={() => setScreen("setup")}
+			/>
 		);
 
 	if (screen === "connecting")
@@ -271,43 +316,20 @@ export function Onboarding({
 
 	if (screen === "setup")
 		return (
-			<section
-				className="onboarding onboarding__funnel"
-				ref={page}
-				tabIndex={-1}
-				aria-label={`페르소나 설정 ${step + 1} / ${STEPS.length}`}
-			>
-				<TopNavProgress
-					progress={(step / STEPS.length) * 100}
-					onLeading={() => (step > 0 ? setStep(step - 1) : setScreen("splash"))}
-				/>
-				<DuoSpeech>{prompt}</DuoSpeech>
-				<form
-					onSubmit={(event) => {
-						event.preventDefault();
-						if (!persona[field].trim()) return;
-						if (step < STEPS.length - 1) setStep(step + 1);
-						else {
-							setPersona({ ...persona, name: persona.name.trim() });
-							setScreen("discover");
-						}
-					}}
-				>
-					<div className="onboarding__form">
-						<PersonaField
-							key={field}
-							field={field}
-							value={persona[field]}
-							onChange={(value) => setPersona({ ...persona, [field]: value })}
-						/>
-					</div>
-					<ButtonFooter>
-						<Button type="submit" disabled={!persona[field].trim()}>
-							계속하기
-						</Button>
-					</ButtonFooter>
-				</form>
-			</section>
+			<PersonaSetup
+				persona={persona}
+				onChange={setPersona}
+				anchor={setupAnchor}
+				onPage={setSetupAnchor}
+				onBack={() => {
+					setSetupAnchor(0);
+					setScreen("splash");
+				}}
+				onComplete={() => {
+					setPersona({ ...persona, name: persona.name.trim() });
+					setScreen("discover");
+				}}
+			/>
 		);
 
 	if (screen === "waiting" || screen === "accepted")
@@ -344,67 +366,23 @@ export function Onboarding({
 		);
 
 	return (
-		<section
-			className="onboarding onboarding__discover"
-			ref={page}
-			tabIndex={-1}
-		>
-			<TopNavProgress
-				progress={100}
-				onLeading={() => {
-					setStep(STEPS.length - 1);
-					setScreen("setup");
-				}}
-			/>
-			<h1 className="ds-text-h3">함께 배울 파트너 찾기</h1>
-			{candidate ? (
-				<>
-					<article
-						className="onboarding__partner"
-						key={candidate.id}
-						style={{
-							transform: offset
-								? `translateX(${offset}px) rotate(${offset / 12}deg)`
-								: undefined,
-						}}
-						onPointerDown={(event) => {
-							if (!event.isPrimary || event.button !== 0) return;
-							swipe.current = { x: event.clientX, y: event.clientY };
-							event.currentTarget.setPointerCapture(event.pointerId);
-						}}
-						onPointerMove={(event) => {
-							if (swipe.current)
-								setOffset(
-									Math.max(-36, Math.min(36, event.clientX - swipe.current.x)),
-								);
-						}}
-						onPointerUp={finishSwipe}
-						onPointerCancel={clearSwipe}
-						onLostPointerCapture={clearSwipe}
-					>
-						<PersonaProfile value={candidate} />
-					</article>
-					<div className="onboarding__choice">
-						<Button
-							type="button"
-							variant="secondary"
-							onClick={() => setIndex(index + 1)}
-						>
-							← 패스
-						</Button>
-						<Button type="button" onClick={apply}>
-							신청하기 →
-						</Button>
-					</div>
-				</>
-			) : (
-				<>
-					<p>지금은 만날 수 있는 파트너가 없어요.</p>
-					<Button type="button" onClick={() => setIndex(0)}>
-						다시 보기
-					</Button>
-				</>
-			)}
-		</section>
+		<MatchScreen
+			index={index}
+			onIndexChange={setIndex}
+			onBack={() => {
+				setSetupAnchor(STEPS.length - 1);
+				setScreen("setup");
+			}}
+			onMatch={(profile) => {
+				setPartner({
+					id: profile.id,
+					name: profile.name,
+					country: profile.countryCode,
+					level: profile.learning.level.split(" · ")[0],
+					intro: profile.aiIntro,
+				});
+				setScreen("waiting");
+			}}
+		/>
 	);
 }

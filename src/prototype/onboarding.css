@@ -5,39 +5,6 @@
 	width: 100%;
 	outline: none;
 }
-.onboarding--splash {
-	min-height: 100dvh;
-	padding: 0 16px max(34px, env(safe-area-inset-bottom));
-	text-align: center;
-}
-.onboarding__splash-art {
-	flex: 1;
-	display: grid;
-	align-items: end;
-	justify-items: center;
-	min-height: 270px;
-	padding-bottom: clamp(16px, 7dvh, 60px);
-}
-.onboarding__splash-art img {
-	width: min(232px, 68%);
-	height: auto;
-}
-.onboarding__splash-brand img {
-	width: min(293px, 91%);
-	height: auto;
-}
-.onboarding__splash-brand p {
-	margin: 6px 0 0;
-	color: var(--color-text-secondary);
-	font-size: 15px;
-	font-weight: 700;
-}
-.onboarding__actions {
-	display: grid;
-	gap: 16px;
-	margin-top: clamp(38px, 14dvh, 122px);
-}
-.onboarding__connection,
 .onboarding__waiting {
 	min-height: min(630px, 100dvh);
 	align-items: center;
@@ -59,20 +26,57 @@
 	max-width: 240px;
 }
 .onboarding__funnel {
-	min-height: 100dvh;
-	padding-top: 24px;
+	flex: none;
+	height: 100dvh;
+	padding-top: max(24px, env(safe-area-inset-top));
+}
+.onboarding__funnel .ds-topnav,
+.onboarding__funnel .ds-duo,
+.onboarding__funnel .ds-btn-footer {
+	flex-shrink: 0;
 }
 .onboarding__funnel .ds-duo {
 	margin: 16px 0;
 }
 .onboarding__funnel form {
 	flex: 1;
+	min-height: 0;
 	display: flex;
 	flex-direction: column;
 	border-top: 2px solid var(--color-border);
 }
-.onboarding__funnel .ds-btn-footer {
-	margin-top: auto;
+.onboarding__field-window {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+}
+.onboarding__measure {
+	position: absolute;
+	inset: 0 0 auto;
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	height: 0;
+	overflow: hidden;
+	visibility: hidden;
+}
+@media (max-height: 460px) {
+	.onboarding__funnel {
+		padding-top: env(safe-area-inset-top);
+	}
+	.onboarding__funnel .ds-topnav {
+		height: 48px;
+	}
+	.onboarding__funnel .ds-duo {
+		margin: 4px 0;
+		min-height: 70px;
+	}
+	.onboarding__funnel .ds-duo__owl {
+		width: 90px;
+		height: 68px;
+	}
 }
 .onboarding__form {
 	display: grid;
@@ -103,34 +107,6 @@
 .persona-field small {
 	color: var(--color-text-secondary);
 	font-weight: 600;
-}
-.onboarding__discover {
-	gap: 16px;
-	padding: 24px 16px;
-	overflow: clip;
-}
-.onboarding__discover > .ds-topnav {
-	padding-inline: 0;
-}
-.onboarding__discover h1 {
-	margin: 0;
-}
-.onboarding__partner {
-	overflow: hidden;
-	border: 2px solid var(--color-border);
-	border-radius: var(--radius-7);
-	box-shadow: 0 4px 0 var(--color-border);
-	touch-action: pan-y;
-	cursor: grab;
-	user-select: none;
-}
-.onboarding__partner:active {
-	cursor: grabbing;
-}
-.onboarding__choice {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 12px;
 }
 .ds-profile--persona .ds-profile__cover {
 	min-height: 200px;

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Button } from '../design-system/components';
-import { DuoHome } from './DuoHome';
+import { Button } from "../design-system/components";
+import { HomeScreen } from "../screens/HomeScreen";
 import { PersonaProfile } from "./Persona";
 import {
 	ChapterOverview,
@@ -25,23 +25,45 @@ type View =
 	| "edit"
 	| "partner-profile";
 const EMPTY_PROGRESS: ChapterProgress = { me: false, partner: false };
+const CHAPTER_TITLES = CHAPTERS.map(({ title }) => title);
 
 function DuoProfile({
 	profile,
 	own,
 	onBack,
 	onEdit,
+	onPartner,
 }: {
 	profile: Persona;
 	own: boolean;
 	onBack: () => void;
 	onEdit: () => void;
+	onPartner: () => void;
 }) {
 	return (
-		<section className="duo-profile" aria-label={own ? "내 프로필" : "상대 프로필"}>
-			<button className="learning__back duo-profile__back" type="button" onClick={onBack} aria-label="홈으로 돌아가기">←</button>
+		<section
+			className="duo-profile"
+			aria-label={own ? "내 프로필" : "상대 프로필"}
+		>
+			<button
+				className="learning__back duo-profile__back"
+				type="button"
+				onClick={onBack}
+				aria-label={own ? "홈으로 돌아가기" : "내 프로필로 돌아가기"}
+			>
+				←
+			</button>
 			<PersonaProfile value={profile} onEdit={own ? onEdit : undefined} />
-			{own && <div className="profile-actions"><Button variant="outline" type="button" onClick={onEdit}>프로필 수정</Button></div>}
+			{own && (
+				<div className="profile-actions">
+					<Button variant="outline" type="button" onClick={onEdit}>
+						프로필 수정
+					</Button>
+					<Button variant="secondary" type="button" onClick={onPartner}>
+						상대 프로필
+					</Button>
+				</div>
+			)}
 		</section>
 	);
 }
@@ -114,13 +136,13 @@ export function Prototype() {
 			case "edit":
 				screen = (
 					<PersonaEditor
-							value={persona}
-							onBack={() => setView("my-profile")}
-							onSave={(next) => {
-								setMatch({ persona: next, partner });
-								setView("my-profile");
-							}}
-						/>
+						value={persona}
+						onBack={() => setView("my-profile")}
+						onSave={(next) => {
+							setMatch({ persona: next, partner });
+							setView("my-profile");
+						}}
+					/>
 				);
 				break;
 			case "my-profile":
@@ -129,21 +151,28 @@ export function Prototype() {
 					<DuoProfile
 						profile={view === "my-profile" ? persona : partner}
 						own={view === "my-profile"}
-						onBack={() => setView("home")}
+						onBack={() =>
+							setView(view === "partner-profile" ? "my-profile" : "home")
+						}
 						onEdit={() => setView("edit")}
+						onPartner={() => setView("partner-profile")}
 					/>
 				);
 				break;
 			case "home":
 				screen = (
-					<DuoHome
-						persona={persona}
-						partner={partner}
-						current={current}
-						progress={progress[current] ?? EMPTY_PROGRESS}
-						onRoadmap={() => setView("roadmap")}
-						onProfile={setView}
-						onMission={openMission}
+					<HomeScreen
+						learning={{
+							titles: CHAPTER_TITLES,
+							current,
+							onMission: openMission,
+							onRoadmap: () => setView("roadmap"),
+						}}
+						onNavigate={(key) => {
+							if (key === "quests") setView("roadmap");
+							if (key === "practice") openMission(current);
+							if (key === "profile") setView("my-profile");
+						}}
 					/>
 				);
 				break;

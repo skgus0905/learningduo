@@ -10,6 +10,8 @@ export interface PathNode {
 	offset: number;
 	/** 같은 줄에 듀오 마스코트를 놓을 위치(px, 가운데 기준) */
 	mascotOffset?: number;
+	label?: string;
+	onReview?: () => void;
 }
 
 const ICONS: Record<Exclude<PathNodeType, "chest">, JSX.Element> = {
@@ -99,7 +101,8 @@ export function LearningPath({
 										type="button"
 										className="ds-path__node ds-path__node--active"
 										onClick={onStart}
-										aria-label="레슨 시작"
+										aria-label={n.label ?? "레슨 시작"}
+										aria-current="step"
 									>
 										{ICONS.start}
 									</button>
@@ -119,17 +122,41 @@ export function LearningPath({
 						{n.type !== "start" && n.type !== "chest" && (
 							<button
 								type="button"
-								className="ds-path__node"
-								disabled
+								className={
+									n.onReview
+										? "ds-path__node ds-path__node--active"
+										: "ds-path__node"
+								}
+								disabled={!n.onReview}
+								onClick={n.onReview}
 								aria-label={
-									n.type === "locked"
+									n.label ??
+									(n.type === "locked"
 										? "잠긴 레슨"
 										: n.type === "book"
 											? "가이드"
-											: "트로피"
+											: "트로피")
 								}
 							>
-								{ICONS[n.type]}
+								{n.onReview ? (
+									<svg
+										width="36"
+										height="36"
+										viewBox="0 0 24 24"
+										aria-hidden="true"
+									>
+										<path
+											d="m5 12 4 4 10-10"
+											fill="none"
+											stroke="#fff"
+											strokeWidth="3"
+											strokeLinecap="round"
+											strokeLinejoin="round"
+										/>
+									</svg>
+								) : (
+									ICONS[n.type]
+								)}
 							</button>
 						)}
 						{n.mascotOffset !== undefined && (
