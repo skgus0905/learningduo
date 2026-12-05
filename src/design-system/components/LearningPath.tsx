@@ -1,5 +1,5 @@
 import chest from '../../assets/nav/chest.svg';
-import duo from '../../assets/illustrations/duo.webp';
+import duo from '../../assets/illustrations/duo.svg';
 
 /** Figma: Design Templates › Home — 레슨 경로 (시작 · 잠김 · 상자 · 가이드 · 트로피) */
 export type PathNodeType = 'start' | 'locked' | 'chest' | 'book' | 'trophy';

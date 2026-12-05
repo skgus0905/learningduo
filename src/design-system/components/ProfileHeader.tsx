@@ -1,4 +1,4 @@
-import cover from '../../assets/illustrations/profile-cover.webp';
+import cover from '../../assets/illustrations/profile-cover.svg';
 import settings from '../../assets/icons/settings.svg';
 
 /** Figma: Components ❖ › Social cards — 프로필 상단 */

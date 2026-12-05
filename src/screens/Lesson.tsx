@@ -3,7 +3,7 @@ import { Button } from '../design-system/components';
 import { StepScreen } from './Scaffold';
 import { useApp } from './app-state';
 import { LANGS, speak } from './data';
-import duo from '../assets/illustrations/duo.webp';
+import duo from '../assets/illustrations/duo.svg';
 
 /**
  * 학습 화면 (홈의 START 스탬프를 누르면 들어와요)

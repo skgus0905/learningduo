@@ -1,9 +1,9 @@
-import france from '../assets/flags/france.webp';
-import spain from '../assets/flags/spain.webp';
+import france from '../assets/flags/france.svg';
+import spain from '../assets/flags/spain.svg';
 import boy from '../assets/illustrations/boy.svg';
 import man from '../assets/illustrations/man.svg';
 import cat from '../assets/illustrations/cat.svg';
-import duo from '../assets/illustrations/duo.webp';
+import duo from '../assets/illustrations/duo.svg';
 
 /* ───────── 국기 (피그마에 있는 건 파일, 나머지는 같은 크기로 간단히 그렸어요) ───────── */
 const uri = (body: string) =>

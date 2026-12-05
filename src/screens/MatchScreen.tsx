@@ -5,7 +5,7 @@ import { PhoneFrame, currentScale } from './PhoneFrame';
 import { CHARACTERS, GOALS, KOREAN_FLAG, LANGS, levelTitle, type ScoredProfile } from './data';
 import arrowBack from '../assets/icons/arrow-back.svg';
 import streakIcon from '../assets/icons/streak.svg';
-import duo from '../assets/illustrations/duo.webp';
+import duo from '../assets/illustrations/duo.svg';
 
 type Dir = 'like' | 'nope';
 const SWIPE_DISTANCE = 90; // 이만큼 끌면 넘어간 것으로 처리

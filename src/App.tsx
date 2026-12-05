@@ -18,8 +18,8 @@ import './showcase.css';
 import { AppProvider, BoardScreen, ChatScreen, DuoApp, HomeScreen, LessonScreen, MatchScreen, ProfileScreen, RoadmapScreen } from './screens';
 import { DEFAULT_ME, recommend } from './screens/data';
 
-import spain from './assets/flags/spain.webp';
-import france from './assets/flags/france.webp';
+import spain from './assets/flags/spain.svg';
+import france from './assets/flags/france.svg';
 import userAdd from './assets/icons/user-add.svg';
 import share from './assets/icons/share.svg';
 import streak from './assets/icons/streak.svg';

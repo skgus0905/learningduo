@@ -1,6 +1,6 @@
 import home from '../../assets/nav/home.svg';
 import chat from '../../assets/nav/chat.svg';
-import badge from '../../assets/nav/badge-bronze.webp';
+import badge from '../../assets/nav/badge-bronze.svg';
 import more from '../../assets/nav/more.svg';
 
 /** 아래 메뉴: 홈 · 채팅 · 듀오보드 · 더보기 */
