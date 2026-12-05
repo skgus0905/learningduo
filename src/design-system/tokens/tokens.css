@@ -1,0 +1,216 @@
+/* Duolingo – Unofficial Design Language (Figma Community) → CSS 변수 */
+/* 자동 생성: scripts 없이 수정해도 됩니다. 원본 이름은 Figma 변수 이름을 따릅니다. */
+:root {
+  /* ─── Color palettes (Figma: COLORS/<palette>/<step>) ─── */
+  --color-neutral-100: #ffffff;
+  --color-neutral-200: #ebebeb;
+  --color-neutral-300: #d7d7d7;
+  --color-neutral-400: #c3c3c3;
+  --color-neutral-500: #afafaf;
+  --color-neutral-600: #9b9b9b;
+  --color-neutral-700: #878787;
+  --color-neutral-800: #737373;
+  --color-neutral-900: #5f5f5f;
+  --color-neutral-1000: #4b4b4b;
+  --color-neutral-alpha-10: #4b4b4b1a;
+  --color-neutral-alpha-50: #4b4b4b80;
+
+  --color-feather-green-100: #e2ffcd;
+  --color-feather-green-200: #c5fe9b;
+  --color-feather-green-300: #a8fe68;
+  --color-feather-green-400: #8bfd36;
+  --color-feather-green-500: #6efd04;
+  --color-feather-green-600: #58cc02;
+  --color-feather-green-700: #4bae02;
+  --color-feather-green-800: #3e9001;
+  --color-feather-green-900: #317301;
+  --color-feather-green-1000: #255501;
+  --color-feather-green-alpha-10: #58cc021a;
+  --color-feather-green-alpha-50: #58cc0280;
+
+  --color-mask-green-100: #ebfbd8;
+  --color-mask-green-200: #d8f6b1;
+  --color-mask-green-300: #c4f28a;
+  --color-mask-green-400: #b1ee64;
+  --color-mask-green-500: #9dea3d;
+  --color-mask-green-600: #89e219;
+  --color-mask-green-700: #74c015;
+  --color-mask-green-800: #609e12;
+  --color-mask-green-900: #4b7c0e;
+  --color-mask-green-1000: #375b0a;
+  --color-mask-green-alpha-10: #89e2191a;
+  --color-mask-green-alpha-50: #89e21980;
+
+  --color-macaw-100: #d2effd;
+  --color-macaw-200: #a4dffb;
+  --color-macaw-300: #77d0fa;
+  --color-macaw-400: #49c0f8;
+  --color-macaw-500: #1cb0f6;
+  --color-macaw-600: #099fe5;
+  --color-macaw-700: #0887c3;
+  --color-macaw-800: #066fa1;
+  --color-macaw-900: #05587f;
+  --color-macaw-1000: #04405d;
+  --color-macaw-alpha-10: #1cb0f61a;
+  --color-macaw-alpha-50: #1cb0f680;
+
+  --color-cardinal-100: #ffd2d2;
+  --color-cardinal-200: #ffa5a5;
+  --color-cardinal-300: #ff7878;
+  --color-cardinal-400: #ff4b4b;
+  --color-cardinal-500: #ff2525;
+  --color-cardinal-600: #fe0000;
+  --color-cardinal-700: #d80000;
+  --color-cardinal-800: #b20000;
+  --color-cardinal-900: #8c0000;
+  --color-cardinal-1000: #660000;
+  --color-cardinal-alpha-10: #ff4b4b1a;
+  --color-cardinal-alpha-50: #ff4b4b80;
+
+  --color-bee-100: #fff6d5;
+  --color-bee-200: #ffedaa;
+  --color-bee-300: #ffe380;
+  --color-bee-400: #ffda55;
+  --color-bee-500: #ffd12b;
+  --color-bee-600: #ffc800;
+  --color-bee-700: #d9aa00;
+  --color-bee-800: #b38c00;
+  --color-bee-900: #8c6e00;
+  --color-bee-1000: #665000;
+  --color-bee-alpha-10: #ffc8001a;
+  --color-bee-alpha-50: #ffc80080;
+
+  --color-fox-100: #ffeed5;
+  --color-fox-200: #ffdcaa;
+  --color-fox-300: #ffcb80;
+  --color-fox-400: #ffb955;
+  --color-fox-500: #ffa82b;
+  --color-fox-600: #ff9600;
+  --color-fox-700: #d98000;
+  --color-fox-800: #b36900;
+  --color-fox-900: #8c5300;
+  --color-fox-1000: #663c00;
+  --color-fox-alpha-10: #ff96001a;
+  --color-fox-alpha-50: #ff960080;
+
+  --color-beetle-100: #efd5ff;
+  --color-beetle-200: #deacff;
+  --color-beetle-300: #ce82ff;
+  --color-beetle-400: #be5aff;
+  --color-beetle-500: #af32ff;
+  --color-beetle-600: #9f0aff;
+  --color-beetle-700: #8900e1;
+  --color-beetle-800: #7100b9;
+  --color-beetle-900: #580091;
+  --color-beetle-1000: #400069;
+  --color-beetle-alpha-10: #ce82ff1a;
+  --color-beetle-alpha-50: #ce82ff80;
+
+  --color-humpback-100: #dae7f7;
+  --color-humpback-200: #b6cfef;
+  --color-humpback-300: #91b7e8;
+  --color-humpback-400: #6d9fe0;
+  --color-humpback-500: #4887d8;
+  --color-humpback-600: #2b70c9;
+  --color-humpback-700: #255fab;
+  --color-humpback-800: #1e4f8d;
+  --color-humpback-900: #183e6f;
+  --color-humpback-1000: #112d51;
+  --color-humpback-alpha-10: #2b70c91a;
+  --color-humpback-alpha-50: #2b70c980;
+
+  /* ─── Status ─── */
+  --color-error-100: #fb3748;
+  --color-error-200: #d00416;
+  --color-error-alpha-10: #fb37481a;
+  --color-warning-100: #ffdb43;
+  --color-warning-200: #dfb400;
+  --color-warning-alpha-10: #ffdb431a;
+  --color-success-100: #86f0b8;
+  --color-success-200: #1ad571;
+  --color-success-alpha-10: #1ad5711a;
+
+  /* ─── Semantic aliases (컴포넌트에서 쓰는 이름) ─── */
+  --color-primary: var(--color-feather-green-600);
+  --color-primary-shadow: #58a700;
+  --color-primary-hover: var(--color-feather-green-500);
+  --color-secondary: var(--color-macaw-500);
+  --color-secondary-shadow: var(--color-macaw-700);
+  --color-danger: var(--color-cardinal-400);
+  --color-text-primary: var(--color-neutral-1000);
+  --color-text-secondary: var(--color-neutral-800);
+  --color-text-muted: var(--color-neutral-500);
+  --color-text-strong: #3c3c3c;
+  --color-text-on-primary: var(--color-neutral-100);
+  --color-surface: var(--color-neutral-100);
+  --color-background: #ffffff;
+  --color-background-menu: #1c1c1c;
+  --color-border: var(--color-neutral-200);
+  --color-border-strong: #e5e5e5;
+  --color-selected-bg: var(--color-macaw-100);
+  --color-selected-border: var(--color-macaw-300);
+  --color-nav-active-bg: #e1f4ff;
+  --color-nav-active-border: #91d7f6;
+  --color-progress-track: #e7e4e7;
+  --color-progress-fill: #5ccf04;
+  --color-progress-shine: #7cd835;
+
+  /* ─── Spacing (Figma: SPACING/spacing-0…10) ─── */
+  --spacing-0: 2px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-7: 32px;
+  --spacing-8: 40px;
+  --spacing-9: 48px;
+  --spacing-10: 56px;
+  --space-xs: 4px;
+  --space-s: 8px;
+  --space-m: 16px;
+  --space-ml: 24px;
+  --space-l: 32px;
+  --space-xl: 48px;
+
+  /* ─── Radius (Figma: RADIUS/*) ─── */
+  --radius-none: 0px;
+  --radius-1: 2px;
+  --radius-2: 4px;
+  --radius-3: 6px;
+  --radius-4: 8px;
+  --radius-5: 10px;
+  --radius-6: 12px;
+  --radius-7: 16px;
+  --radius-full: 999px;
+  --radius-card: var(--radius-6);
+  --radius-button: var(--radius-6);
+
+  /* ─── Stroke (Figma: STROKE/stroke-0…3) ─── */
+  --stroke-0: 1px;
+  --stroke-1: 2px;
+  --stroke-2: 4px;
+  --stroke-3: 6px;
+
+  /* ─── Elevation (Figma: Global Tokens/E0…E11) ─── */
+  --shadow-e0: 0 0 0 0 #1b1c1d00;
+  --shadow-e1: 0 0 0 1px #00000014, 0 1px 4px -2px #00000021;
+  --shadow-e2: 0 0 0 1px #00000014, 0 2px 6px -2px #00000030;
+  --shadow-e3: 0 0 0 1px #00000014, 0 4px 8px -2px #00000040;
+  --shadow-e4: 0 0 0 1px #00000014, 0 6px 10px -2px #00000040;
+  --shadow-e5: 0 0 0 1px #00000014, inset 0 1px 4px -2px #00000021;
+  --shadow-e6: 0 0 0 1px #00000014, inset 0 2px 6px -2px #00000030;
+  --shadow-e7: 0 0 0 1px #00000014, inset 0 4px 8px -2px #00000040;
+  --shadow-e8: 0 0 0 1px #00000014, inset 0 6px 10px -2px #00000040;
+  --shadow-e9: 0 0 0 1px #7f59f814, 0 1px 4px -2px #7f59f821;
+  --shadow-e10: 0 0 0 1px #7f59f814, 0 2px 6px -2px #7f59f830;
+  --shadow-e11: 0 0 0 1px #7f59f814, 0 4px 8px -2px #7f59f840;
+  --shadow-soft-diffusion: 0 16px 40px -8px #585c5f29;
+  --shadow-strong-diffusion: 0 28px 50px -20px #00000038;
+  --shadow-illustration: 0 0 0 1px #e8ebed, 0 16.31px 16.31px 0 #0000000d, 0 4.14px 9px 0 #090a0b14;
+
+  /* ─── Typography ─── */
+  --font-family-base: 'Nunito', 'Pretendard', system-ui, -apple-system, sans-serif;
+  --font-family-display: 'Feather', 'Nunito', 'Pretendard', system-ui, sans-serif;
+}

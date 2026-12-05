@@ -1,0 +1,292 @@
+/* LearningDuo 컴포넌트 스타일 — 값은 모두 tokens.css 변수에서 옵니다. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* ───────── Button ───────── */
+.ds-btn {
+  --btn-bg: var(--color-surface);
+  --btn-border: var(--color-border);
+  --btn-color: var(--color-text-primary);
+  --btn-shadow: var(--color-border-strong);
+  --btn-depth: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  min-height: 48px;
+  padding: 12px var(--spacing-4);
+  border: var(--stroke-1) solid var(--btn-border);
+  border-radius: var(--radius-button);
+  background: var(--btn-bg);
+  color: var(--btn-color);
+  box-shadow: 0 var(--btn-depth) 0 0 var(--btn-shadow);
+  font-family: var(--font-family-display);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 19px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  transition: transform 80ms ease, box-shadow 80ms ease, filter 120ms ease;
+}
+.ds-btn:hover { filter: brightness(1.04); }
+.ds-btn:active { transform: translateY(var(--btn-depth)); box-shadow: 0 0 0 0 var(--btn-shadow); }
+.ds-btn:focus-visible { outline: 3px solid var(--color-macaw-300); outline-offset: 2px; }
+.ds-btn:disabled { --btn-bg: var(--color-neutral-200); --btn-border: var(--color-neutral-200); --btn-color: var(--color-neutral-500); --btn-shadow: var(--color-neutral-300); cursor: not-allowed; filter: none; transform: none; }
+.ds-btn--full { width: 100%; }
+.ds-btn__icon { display: inline-flex; }
+
+.ds-btn--primary {
+  --btn-bg: var(--color-primary);
+  --btn-border: var(--color-primary);
+  --btn-color: var(--color-text-on-primary);
+  --btn-shadow: #5aa703;
+  --btn-depth: 4px;
+  text-shadow: 0 1px 14.5px rgba(0, 0, 0, 0.25);
+}
+.ds-btn--secondary {
+  --btn-bg: #fffdfe;
+  --btn-border: #e9e7e8;
+  --btn-color: #5acd05;
+  --btn-shadow: #e7e4e7;
+  padding-block: 14px;
+}
+.ds-btn--outline {
+  --btn-color: var(--color-macaw-500);
+  padding-block: 11px;
+}
+.ds-btn--icon {
+  min-height: 50px;
+  padding: 10px 14px;
+}
+
+.ds-btn-footer {
+  padding: var(--spacing-4) var(--spacing-4) var(--spacing-6);
+  border-top: var(--stroke-1) solid var(--color-border-strong);
+  background: var(--color-surface);
+}
+
+/* ───────── Progress / Top nav ───────── */
+.ds-topnav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 64px;
+  padding: 0 16px 0 12px;
+}
+.ds-topnav--close { gap: 18px; }
+.ds-topnav__leading { display: inline-flex; flex-shrink: 0; }
+.ds-topnav__leading:focus-visible { outline: 3px solid var(--color-macaw-300); border-radius: var(--radius-4); }
+
+.ds-progress {
+  position: relative;
+  flex: 1;
+  height: 16px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-progress-track);
+}
+.ds-progress__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-progress-fill);
+  transition: width 300ms ease;
+}
+.ds-progress__shine {
+  position: absolute;
+  top: 3px;
+  left: 8px;
+  right: 10px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--color-progress-shine);
+}
+
+/* ───────── Language option (List items) ───────── */
+.ds-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 8px 14px;
+  border: var(--stroke-1) solid var(--color-border);
+  border-radius: var(--radius-6);
+  background: var(--color-surface);
+  box-shadow: 0 2px 0 var(--color-border);
+  text-align: left;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.ds-option:hover { background: var(--color-neutral-200); }
+.ds-option__flag { flex-shrink: 0; border-radius: var(--radius-4); object-fit: contain; }
+.ds-option__label { color: var(--color-text-primary); letter-spacing: 0; }
+.ds-option--selected,
+.ds-option--selected:hover {
+  border-color: var(--color-selected-border);
+  background: var(--color-selected-bg);
+  box-shadow: 0 2px 0 var(--color-selected-border);
+}
+.ds-option--selected .ds-option__label { color: var(--color-macaw-500); }
+
+/* ───────── Bottom nav ───────── */
+.ds-bottomnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 12px;
+  border-top: var(--stroke-1) solid #e6e3e6;
+  background: #fff;
+}
+.ds-bottomnav__item {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border: var(--stroke-1) solid transparent;
+  border-radius: var(--radius-5);
+}
+.ds-bottomnav__item.is-active {
+  border-color: var(--color-nav-active-border);
+  background: var(--color-nav-active-bg);
+}
+
+/* ───────── Stat card ───────── */
+.ds-stat {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 15px 16px;
+  border: var(--stroke-1) solid var(--color-border);
+  border-radius: var(--radius-7);
+  background: var(--color-surface);
+}
+.ds-stat__icon { width: auto; flex-shrink: 0; }
+.ds-stat__data { display: flex; flex-direction: column; gap: 4px; padding-top: 3px; }
+.ds-stat__value { color: var(--color-text-strong); }
+.ds-stat__label { color: var(--color-text-muted); white-space: nowrap; }
+
+/* ───────── Section header ───────── */
+.ds-section {
+  display: flex;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #43a601;
+  box-shadow: 0 4px 0 #48a502;
+}
+.ds-section__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 15px 16px;
+  background: #5acd05;
+}
+.ds-section__eyebrow { color: #cef2ad; text-transform: uppercase; }
+.ds-section__title { color: #fffdfe; }
+.ds-section__action {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 15px;
+  background: #5acd05;
+}
+.ds-section__action:hover { background: #61d60a; }
+
+/* ───────── Category card ───────── */
+.ds-category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.ds-category {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 217px;
+  padding: 18px var(--spacing-3);
+  border: var(--stroke-1) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 2px 0 var(--color-border);
+}
+.ds-category__art { display: flex; flex: 1; align-items: center; justify-content: center; min-height: 0; }
+.ds-category__art img { max-width: 100%; max-height: 145px; }
+.ds-category__label {
+  overflow: hidden;
+  color: var(--color-text-primary);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ds-category--selected {
+  border-color: var(--color-selected-border);
+  background: var(--color-nav-active-bg);
+  box-shadow: 0 2px 0 var(--color-selected-border);
+}
+.ds-category--selected .ds-category__label { color: var(--color-macaw-500); }
+
+/* ───────── Duo speech ───────── */
+.ds-duo {
+  display: flex;
+  align-items: center;
+  min-height: 114px;
+  padding-left: 10px;
+}
+.ds-duo__owl { flex-shrink: 0; margin-right: -6px; }
+.ds-duo__bubble {
+  position: relative;
+  flex: 1;
+  max-width: 223px;
+  padding: 14px 18px 14px 24px;
+  border: var(--stroke-1) solid var(--color-border-strong);
+  border-radius: var(--radius-7);
+  background: #fff;
+  color: var(--color-text-primary);
+}
+.ds-duo__bubble::before,
+.ds-duo__bubble::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  border-style: solid;
+  transform: translateY(-50%);
+}
+.ds-duo__bubble::before { left: -14px; border-width: 10px 14px 10px 0; border-color: transparent var(--color-border-strong) transparent transparent; }
+.ds-duo__bubble::after { left: -10px; border-width: 8px 11px 8px 0; border-color: transparent #fff transparent transparent; }
+
+/* ───────── Profile header (Social cards) ───────── */
+.ds-profile { display: flex; flex-direction: column; gap: 14px; }
+.ds-profile__cover {
+  display: flex;
+  justify-content: flex-end;
+  height: 241px;
+  padding: 54px 18px;
+  background: var(--color-nav-active-bg) center / cover no-repeat;
+}
+.ds-profile__settings { display: inline-flex; align-self: flex-start; }
+.ds-profile__name { display: flex; flex-direction: column; gap: 6px; padding: 0 14px; color: var(--color-text-primary); }
+.ds-profile__meta { display: flex; align-items: center; gap: 6px; color: var(--color-text-secondary); }
+.ds-profile__dot { font-size: 10px; }
+.ds-profile__stats { display: flex; align-items: stretch; gap: 5px; padding: 0 14px; }
+.ds-profile__stat {
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px 0 20px;
+  border-right: var(--stroke-1) solid var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+.ds-profile__stat--courses { padding-left: 0; padding-right: 26px; }
+.ds-profile__stat--last { border-right: 0; }
+.ds-profile__courses { display: flex; align-items: center; gap: 7px; }
+.ds-profile__courses img { border-radius: var(--radius-4); object-fit: contain; }
+.ds-profile__more {
+  padding: 3px 6px;
+  border: 1px solid #e4e4e4;
+  border-radius: var(--radius-2);
+  color: #b0b0b0;
+  font-family: var(--font-family-display);
+  font-size: 12px;
+  font-weight: 800;
+}
+.ds-profile__caption { color: var(--color-text-secondary); }
