@@ -287,3 +287,11 @@ export function speak(text: string, lang: LangKey) {
     window.speechSynthesis.speak(u);
   } catch { /* 소리를 못 내는 환경 */ }
 }
+
+/** 이름 뒤에 붙는 조사 (받침 있으면 앞, 없으면 뒤) — josa('나현', '은/는') → '나현은' */
+export function josa(word: string, pair: '은/는' | '이/가' | '을/를' | '과/와') {
+  const [withBatchim, without] = pair.split('/');
+  const code = word.trim().charCodeAt(word.trim().length - 1);
+  const has = code >= 0xac00 && code <= 0xd7a3 && (code - 0xac00) % 28 > 0;
+  return word + (has ? withBatchim : without);
+}
