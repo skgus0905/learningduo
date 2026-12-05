@@ -1,0 +1,421 @@
+/* Learning prototype: chapter list and two-person mission, using design-system tokens. */
+.learning {
+	width: min(100%, 560px);
+	margin: 0 auto;
+	padding: var(--spacing-5);
+	color: var(--color-text-primary);
+	font-family: var(--font-family-base);
+}
+.learning__header {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-3);
+	margin-bottom: var(--spacing-5);
+}
+.learning__header h1,
+.learning h2,
+.learning p {
+	margin: 0;
+}
+.learning__header h1 {
+	font-family: var(--font-family-display);
+	font-size: clamp(24px, 6vw, 32px);
+	line-height: 1.15;
+}
+.learning__back {
+	width: 44px;
+	height: 44px;
+	border: var(--stroke-1) solid var(--color-border);
+	border-radius: var(--radius-5);
+	color: var(--color-text-secondary);
+	font-size: 25px;
+}
+.learning__back:focus-visible,
+.practice__roles button:focus-visible {
+	outline: 3px solid var(--color-macaw-300);
+	outline-offset: 2px;
+}
+.learning__eyebrow {
+	color: var(--color-feather-green-800);
+	font-family: var(--font-family-display);
+	font-size: 12px;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+}
+.learning__intro {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--spacing-3);
+	padding: var(--spacing-4);
+	border-radius: var(--radius-6);
+	background: var(--color-feather-green-100);
+	color: var(--color-feather-green-1000);
+}
+.learning__intro span {
+	flex: none;
+	font-weight: 800;
+}
+.learning__chapters {
+	display: grid;
+	gap: var(--spacing-3);
+	padding: 0;
+	margin: var(--spacing-5) 0;
+	list-style: none;
+}
+.learning__chapter {
+	display: grid;
+	grid-template-columns: 36px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: var(--spacing-3);
+	padding: var(--spacing-4);
+	border: var(--stroke-1) solid var(--color-border);
+	border-radius: var(--radius-6);
+	background: var(--color-surface);
+}
+.learning__chapter.is-current {
+	border-color: var(--color-feather-green-500);
+	box-shadow: 0 3px 0 var(--color-feather-green-700);
+}
+.learning__chapter.is-locked {
+	background: var(--color-neutral-200);
+	color: var(--color-text-muted);
+}
+.learning__chapter-number {
+	display: grid;
+	width: 32px;
+	height: 32px;
+	place-items: center;
+	border-radius: 50%;
+	background: var(--color-feather-green-100);
+	color: var(--color-feather-green-1000);
+	font-weight: 800;
+}
+.is-locked .learning__chapter-number {
+	background: var(--color-neutral-300);
+	color: var(--color-neutral-600);
+}
+.learning__chapter-copy h2 {
+	font-size: 17px;
+}
+.learning__chapter-copy p {
+	margin-top: var(--spacing-1);
+	color: var(--color-text-secondary);
+	font-size: 14px;
+}
+.learning__chapter .ds-btn {
+	min-height: 40px;
+	padding: 8px 12px;
+	font-size: 12px;
+}
+.shared-progress {
+	margin-bottom: var(--spacing-5);
+}
+.shared-progress__bar {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 3px;
+	height: 14px;
+	padding: 2px;
+	overflow: hidden;
+	border-radius: var(--radius-full);
+	background: var(--color-neutral-200);
+}
+.shared-progress__bar span:first-child {
+	background: var(--color-feather-green-300);
+}
+.shared-progress__bar span:last-child {
+	background: var(--color-beetle-200);
+}
+.shared-progress__bar .is-done:first-child {
+	background: var(--color-feather-green-600);
+}
+.shared-progress__bar .is-done:last-child {
+	background: var(--color-beetle-600);
+}
+.shared-progress__statuses {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--spacing-2);
+	margin-top: var(--spacing-2);
+}
+.shared-progress__statuses p {
+	display: flex;
+	flex-direction: column;
+	font-size: 14px;
+}
+.shared-progress__statuses p:last-child strong {
+	color: var(--color-beetle-700);
+}
+.shared-progress__statuses span {
+	color: var(--color-text-secondary);
+}
+.mission-card {
+	padding: var(--spacing-5);
+	border-radius: var(--radius-7);
+	background: var(--color-feather-green-100);
+}
+.mission-card h2 {
+	margin-top: var(--spacing-1);
+	font-size: 19px;
+	line-height: 1.45;
+}
+.learning__expressions {
+	margin: var(--spacing-6) 0;
+}
+.learning__expressions h2,
+.practice__heading h2 {
+	font-family: var(--font-family-display);
+	font-size: 20px;
+}
+.learning__expressions ul {
+	display: grid;
+	gap: var(--spacing-2);
+	padding: 0;
+	margin: var(--spacing-3) 0 0;
+	list-style: none;
+}
+.learning__expressions li {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: var(--spacing-2);
+	padding: var(--spacing-3);
+	border: var(--stroke-1) solid var(--color-border);
+	border-radius: var(--radius-5);
+}
+.learning__expressions span {
+	color: var(--color-text-secondary);
+}
+.practice {
+	padding: var(--spacing-4);
+	border: var(--stroke-1) solid var(--color-border);
+	border-radius: var(--radius-6);
+}
+.practice__heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--spacing-2);
+}
+.practice__heading span {
+	padding: 3px var(--spacing-2);
+	border-radius: var(--radius-full);
+	background: var(--color-bee-100);
+	color: var(--color-bee-1000);
+	font-size: 12px;
+	font-weight: 800;
+}
+.practice > p {
+	margin-top: var(--spacing-2);
+	color: var(--color-text-secondary);
+	font-size: 14px;
+	line-height: 1.45;
+}
+.practice__roles {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--spacing-2);
+	margin-top: var(--spacing-3);
+}
+.practice__roles button {
+	min-height: 40px;
+	border: var(--stroke-1) solid var(--color-border);
+	border-radius: var(--radius-5);
+	background: var(--color-surface);
+	font-weight: 800;
+}
+.practice__roles button.is-selected {
+	border-color: var(--color-macaw-500);
+	background: var(--color-macaw-100);
+	color: var(--color-macaw-900);
+}
+.practice__roles button:disabled {
+	color: var(--color-text-muted);
+	cursor: not-allowed;
+}
+.practice__messages {
+	display: grid;
+	gap: var(--spacing-2);
+	min-height: 48px;
+	margin: var(--spacing-3) 0;
+}
+.practice__empty {
+	align-self: center;
+	color: var(--color-text-muted);
+	font-size: 14px;
+}
+.practice__message {
+	display: grid;
+	gap: 2px;
+	max-width: 85%;
+	padding: var(--spacing-2) var(--spacing-3);
+	border-radius: var(--radius-5);
+	background: var(--color-feather-green-100);
+}
+.practice__message--partner {
+	justify-self: end;
+	background: var(--color-beetle-100);
+}
+.practice__message strong {
+	font-size: 12px;
+}
+.practice__form {
+	display: grid;
+	gap: var(--spacing-2);
+}
+.practice__form label {
+	font-weight: 800;
+}
+.practice__form textarea {
+	width: 100%;
+	min-height: 80px;
+	padding: var(--spacing-3);
+	border: var(--stroke-1) solid var(--color-border);
+	border-radius: var(--radius-5);
+	font: inherit;
+	resize: vertical;
+}
+.practice__form textarea:focus {
+	border-color: var(--color-macaw-500);
+	outline: 0;
+}
+.learning__confirm {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--spacing-2);
+	margin: var(--spacing-6) 0 var(--spacing-3);
+}
+.learning__confirm .ds-btn {
+	min-width: 0;
+	padding-inline: var(--spacing-2);
+	font-size: 12px;
+}
+.learning__complete {
+	margin: var(--spacing-6) 0 var(--spacing-3);
+	padding: var(--spacing-3);
+	border-radius: var(--radius-5);
+	background: var(--color-feather-green-100);
+	color: var(--color-feather-green-1000);
+	font-weight: 800;
+}
+.learning--mission > .ds-btn {
+	margin-top: var(--spacing-3);
+}
+@media (max-width: 420px) {
+	.learning {
+		padding: var(--spacing-4);
+	}
+	.learning__chapter {
+		grid-template-columns: 32px minmax(0, 1fr);
+	}
+	.learning__chapter .ds-btn {
+		grid-column: 2;
+	}
+}
+
+.roadmap__header {
+	display: grid;
+	grid-template-columns: 44px 1fr 44px;
+	align-items: center;
+	padding: 12px 16px;
+	border-bottom: 2px solid var(--color-border);
+}
+.roadmap__header button {
+	display: grid;
+	width: 44px;
+	height: 44px;
+	place-items: center;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+.roadmap__header h1 {
+	margin: 0;
+	text-align: center;
+}
+.roadmap__sections {
+	display: grid;
+	gap: 18px;
+	padding: 16px;
+	margin: 0;
+	list-style: none;
+}
+.roadmap__card {
+	width: 100%;
+	padding: 0;
+	overflow: hidden;
+	border: 2px solid var(--color-border);
+	border-radius: var(--radius-7);
+	box-shadow: 0 3px 0 var(--color-border);
+	background: #fff;
+	color: var(--color-text-primary);
+	text-align: left;
+	font: inherit;
+}
+.roadmap__card:not(:disabled) {
+	cursor: pointer;
+}
+.roadmap__card.is-complete {
+	background: repeating-linear-gradient(
+		135deg,
+		#fff 0 56px,
+		#f8f8f8 56px 112px
+	);
+}
+.roadmap__scene {
+	display: block;
+	position: relative;
+	min-height: 174px;
+	padding: 20px;
+	background: #ddf4ff;
+}
+.roadmap__scene > span {
+	position: relative;
+	z-index: 1;
+	display: inline-block;
+	max-width: 83%;
+	padding: 12px 16px;
+	border-radius: 12px;
+	background: #fff;
+}
+.roadmap__scene img {
+	position: absolute;
+	right: -23px;
+	bottom: 0;
+	mix-blend-mode: multiply;
+}
+.roadmap__card-details {
+	display: grid;
+	gap: 9px;
+	padding: 14px 16px;
+}
+.roadmap__card-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: 21px;
+}
+.roadmap__card-title small {
+	border-radius: 7px;
+	padding: 4px 6px;
+	background: #f4f4f4;
+	color: var(--color-text-secondary);
+	font-size: 13px;
+	font-weight: 800;
+}
+.roadmap__track {
+	height: 17px;
+	border-radius: 999px;
+	background: var(--color-border);
+}
+.roadmap__status {
+	color: var(--color-macaw-900);
+	font-size: 13px;
+	font-weight: 800;
+}
+.roadmap__card:disabled .roadmap__status {
+	color: var(--color-text-secondary);
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 30">
+  <defs>
+    <clipPath id="flag"><rect x="3" y="3" width="31" height="24" rx="4"/></clipPath>
+    <pattern id="stars" x="3.8" y="3.5" width="4.6" height="3.6" patternUnits="userSpaceOnUse">
+      <path d="m1.15.24.24.45.51.08-.37.35.09.5-.47-.24-.45.24.08-.5-.36-.35.5-.08Zm2.3 1.68.24.45.51.08-.37.35.09.5-.47-.24-.45.24.08-.5-.36-.35.5-.08Z" fill="#fff"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#flag)">
+    <path fill="#fff" d="M3 3h31v24H3z"/>
+    <path d="M3 3.93h31m-31 3.69h31m-31 3.69h31m-31 3.69h31m-31 3.69h31m-31 3.69h31m-31 3.69h31" stroke="#ed575b" stroke-width="1.85"/>
+    <path d="M3 3h15v12.9H3z" fill="#4799d9"/>
+    <path d="M3 3h15v12.9H3z" fill="url(#stars)"/>
+  </g>
+</svg>

@@ -8,7 +8,7 @@ import {
   type PathNode,
 } from '../design-system/components';
 import { PhoneFrame } from './PhoneFrame';
-import france from '../assets/flags/france.webp';
+import france from '../assets/flags/france.svg';
 
 /** Figma: Design Templates › "4" — 홈 (학습 경로) */
 const NODES: PathNode[] = [

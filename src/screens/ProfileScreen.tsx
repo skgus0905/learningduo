@@ -6,13 +6,13 @@ import {
   type NavKey,
 } from '../design-system/components';
 import { PhoneFrame } from './PhoneFrame';
-import france from '../assets/flags/france.webp';
+import france from '../assets/flags/france.svg';
 import userAdd from '../assets/icons/user-add.svg';
 import share from '../assets/icons/share.svg';
 import streak from '../assets/icons/streak.svg';
 import xp from '../assets/icons/xp.svg';
-import duo from '../assets/illustrations/duo.webp';
-import badge from '../assets/nav/badge-bronze.webp';
+import duo from '../assets/illustrations/duo.svg';
+import badge from '../assets/nav/badge-bronze.svg';
 
 /** Figma: Design Templates › "5" — 프로필 */
 export function ProfileScreen({ onNavigate }: { onNavigate?: (key: NavKey) => void }) {

@@ -17,8 +17,8 @@ import { colors, radius, shadow, spacing, typography } from './design-system/tok
 import './showcase.css';
 import { HomeScreen, ProfileScreen } from './screens';
 
-import spain from './assets/flags/spain.webp';
-import france from './assets/flags/france.webp';
+import spain from './assets/flags/spain.svg';
+import france from './assets/flags/france.svg';
 import userAdd from './assets/icons/user-add.svg';
 import share from './assets/icons/share.svg';
 import streak from './assets/icons/streak.svg';

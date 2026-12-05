@@ -1,4 +1,4 @@
-import duo from '../../assets/illustrations/duo.webp';
+import duo from '../../assets/illustrations/duo.svg';
 
 /** Figma: Components ❖ › Duo voice — 듀오 캐릭터 + 말풍선 */
 export function DuoSpeech({ children }: { children: React.ReactNode }) {
