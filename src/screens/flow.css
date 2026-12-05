@@ -345,3 +345,6 @@ button.more-row { cursor: pointer; }
 
 
 .sec__bubble, .sec__row p, .unit__text, .gbubble__text { word-break: keep-all; overflow-wrap: break-word; }
+
+/* 오늘의 미션 배너: 안쪽 여백을 넉넉하게 */
+.chat__mission { gap: 12px; margin: 12px var(--page-x) 0; padding: 16px 18px; border-radius: 16px; }
