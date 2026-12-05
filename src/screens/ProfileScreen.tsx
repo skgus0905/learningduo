@@ -17,7 +17,7 @@ import badge from '../assets/nav/badge-bronze.webp';
 /** Figma: Design Templates › "5" — 프로필 */
 export function ProfileScreen({ onNavigate }: { onNavigate?: (key: NavKey) => void }) {
   return (
-    <PhoneFrame bareStatusBar>
+    <PhoneFrame>
       <div className="screen">
         <div className="screen__scroll screen__scroll--profile">
           <ProfileHeader

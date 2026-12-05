@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   BottomNavBar,
   Button,
@@ -31,28 +31,19 @@ import boy from './assets/illustrations/boy.svg';
 const PALETTES = ['feather-green', 'mask-green', 'macaw', 'cardinal', 'bee', 'fox', 'beetle', 'humpback', 'neutral'] as const;
 const STEPS = ['100', '200', '300', '400', '500', '600', '700', '800', '900', '1000'] as const;
 
-export default function App() {
+function Showcase({ initialView }: { initialView: 'screens' | 'system' }) {
   const [lang, setLang] = useState('French');
   const [word, setWord] = useState('one');
   const [nav, setNav] = useState<NavKey>('home');
   const [progress, setProgress] = useState(30);
-  const [view, setView] = useState<'app' | 'screens' | 'system'>('app');
+  const [view, setView] = useState<'screens' | 'system'>(initialView);
 
   return (
     <div className="sc">
       <div className="sc-tabs" role="tablist">
-        <button role="tab" aria-selected={view === 'app'} className={view === 'app' ? 'is-on' : ''} onClick={() => setView('app')}>앱 체험</button>
         <button role="tab" aria-selected={view === 'screens'} className={view === 'screens' ? 'is-on' : ''} onClick={() => setView('screens')}>화면 예시</button>
         <button role="tab" aria-selected={view === 'system'} className={view === 'system' ? 'is-on' : ''} onClick={() => setView('system')}>디자인 시스템</button>
       </div>
-      {view === 'app' && (
-        <div className="screens-row">
-          <div className="screens-col">
-            <DuoApp />
-            <span className="ds-text-b5 screens-col__label">스플래시 → 시작하기 → 홈 · 아래 메뉴의 “연습”에서 스와이프 매칭</span>
-          </div>
-        </div>
-      )}
       {view === 'screens' && (
         <div className="screens-row">
           <div className="screens-col">
@@ -228,4 +219,17 @@ export default function App() {
       </>)}
     </div>
   );
+}
+
+/** 기본 주소(/)는 앱 그 자체. 디자인 시스템 문서는 #design-system, 화면 모아보기는 #screens 로 볼 수 있어요. */
+export default function App() {
+  const [hash, setHash] = useState(window.location.hash);
+  useEffect(() => {
+    const on = () => setHash(window.location.hash);
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
+  if (hash === '#design-system') return <Showcase key="system" initialView="system" />;
+  if (hash === '#screens') return <Showcase key="screens" initialView="screens" />;
+  return <DuoApp />;
 }
