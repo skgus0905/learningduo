@@ -7,6 +7,7 @@ import {
   type CharKey, type LevelKey,
 } from './data';
 import logos from '../assets/splash/logos.svg';
+import duoSample from '../assets/illustrations/duo.svg';
 import { EmojiIcon, InterestLabel } from './EmojiIcon';
 
 /**
@@ -17,9 +18,8 @@ import { EmojiIcon, InterestLabel } from './EmojiIcon';
  */
 const TOTAL = 11;
 
-const SAMPLE_PHOTO = `data:image/svg+xml;utf8,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#f1e3d6"/><circle cx="60" cy="48" r="22" fill="#d9a77f"/><path d="M20 120c0-26 18-40 40-40s40 14 40 40z" fill="#4b6584"/><path d="M38 44c0-16 10-24 24-24s22 8 22 22c-6-8-14-10-24-10s-16 4-22 12z" fill="#3c2a21"/></svg>',
-)}`;
+const SAMPLE_PHOTO = duoSample;
+const isSamplePhoto = (photo?: string) => photo === SAMPLE_PHOTO || Boolean(photo?.startsWith('data:image/svg+xml;utf8,'));
 
 function useTimer(ms: number, on: boolean, fn: () => void, key: unknown = 0) {
   const f = useRef(fn);
@@ -154,6 +154,8 @@ function CharacterStep({ progress, onLeading, next }: P) {
   const { me, patchMe } = useApp();
   const [phase, setPhase] = useState<'upload' | 'making' | 'pick'>(me.photo ? 'pick' : 'upload');
   const fileRef = useRef<HTMLInputElement>(null);
+  const sample = isSamplePhoto(me.photo);
+  const photoSrc = sample ? SAMPLE_PHOTO : me.photo;
   useTimer(2400, phase === 'making', () => setPhase('pick'));
 
   const onFile = (f?: File) => {
@@ -178,19 +180,19 @@ function CharacterStep({ progress, onLeading, next }: P) {
             <span className="ds-text-b6">얼굴이 잘 보이는 사진이 좋아요</span>
           </button>
           <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => onFile(e.target.files?.[0])} />
-          <Button variant="outline" onClick={useSample}>샘플 사진으로 해볼게요</Button>
+          <Button variant="outline" onClick={useSample}>듀오 샘플로 해볼게요</Button>
         </div>
       )}
       {phase === 'making' && (
         <div className="making">
-          <div className="making__photo"><img src={me.photo} alt="" /><span className="making__scan" /></div>
-          <p className="ds-text-h5">사진의 특징을 읽고 있어요</p>
-          <p className="ds-text-b6 making__sub">머리 모양 · 분위기 · 표정을 듀오링고 스타일로 바꾸는 중</p>
+          <div className={`making__photo${sample ? ' making__photo--sample' : ''}`}><img src={photoSrc} alt={sample ? '듀오 캐릭터 샘플' : '업로드한 사진'} /><span className="making__scan" /></div>
+          <p className="ds-text-h5">{sample ? '듀오 캐릭터를 살펴보고 있어요' : '사진의 특징을 읽고 있어요'}</p>
+          <p className="ds-text-b6 making__sub">{sample ? '듀오의 색과 표정을 바탕으로 캐릭터를 준비하는 중' : '머리 모양 · 분위기 · 표정을 듀오링고 스타일로 바꾸는 중'}</p>
         </div>
       )}
       {phase === 'pick' && (
         <div className="pick">
-          <div className="pick__from"><img src={me.photo} alt="" /><span className="pick__arrow" aria-hidden>→</span><span className="ds-text-b7">ChatGPT가 그렸어요</span></div>
+          <div className="pick__from"><img className={sample ? 'pick__sample' : undefined} src={photoSrc} alt={sample ? '듀오 캐릭터 샘플' : '업로드한 사진'} /><span className="pick__arrow" aria-hidden>→</span><span className="ds-text-b7">ChatGPT가 그렸어요</span></div>
           <div className="pick__grid">
             {(Object.keys(CHARACTERS) as CharKey[]).map((k) => (
               <button key={k} type="button" className={`pick__card${me.character === k ? ' is-selected' : ''}`} aria-pressed={me.character === k} onClick={() => patchMe({ character: k })}>

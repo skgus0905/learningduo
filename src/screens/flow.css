@@ -39,11 +39,14 @@
 .making__sub { color: #777; }
 .making__photo { position: relative; width: 190px; height: 190px; margin-bottom: 14px; overflow: hidden; border: 4px solid #ce82ff; border-radius: 50%; }
 .making__photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.8); }
+.making__photo--sample { display: grid; place-items: center; background: #e9fbd2; }
+.making__photo--sample img { width: 118%; height: 118%; max-width: none; object-fit: contain; filter: none; }
 .making__scan { position: absolute; left: 0; right: 0; height: 36px; background: linear-gradient(#ce82ff00, #ce82ffaa, #ce82ff00); animation: scan 1.2s ease-in-out infinite alternate; }
 @keyframes scan { from { top: -10%; } to { top: 85%; } }
 .pick { display: flex; flex-direction: column; gap: 16px; }
 .pick__from { display: flex; align-items: center; gap: 12px; color: #777; }
 .pick__from img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+.pick__from .pick__sample { padding: 2px; background: #e9fbd2; object-fit: contain; }
 .pick__arrow { color: #ce82ff; font-size: 22px; font-weight: 800; }
 .pick__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .pick__card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 10px 12px; border: 2px solid #e5e5e5; border-bottom-width: 4px; border-radius: 18px; background: #fff; color: #4b4b4b; cursor: pointer; }
