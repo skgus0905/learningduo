@@ -47,7 +47,7 @@ export function RoadmapScreen({ onBack }: { onBack: () => void }) {
                 <span className="unit__badge ds-text-h8">{u.state === 'done' ? '✓' : u.state === 'lock' ? <EmojiIcon emoji="🔒" size={20} /> : i + 1}</span>
                 <div className="unit__text">
                   <b className="ds-text-h5">Unit {i + 1} · {u.t}</b>
-                  <span className="ds-text-b6">{u.sub}</span>
+                  <span className="ds-text-b6">{i === 2 ? <>두 사람의 관심사 <EmojiIcon emoji="☕" size={18} /></> : u.sub}</span>
                 </div>
                 {u.state === 'now' && <span className="unit__tag ds-text-b7">진행 중</span>}
                 {u.state === 'open' && <span className="unit__tag unit__tag--ai ds-text-b7">AI 추가</span>}

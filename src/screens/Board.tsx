@@ -65,7 +65,7 @@ export function BoardScreen({ onNavigate }: { onNavigate?: (key: NavKey) => void
         <section className="board__duo">
           <div className="board__pair">
             <span className="board__avatar"><img src={CHARACTERS[me.character].src} alt="" /></span>
-            <span className="board__heart" aria-hidden>♥</span>
+            <span className="board__heart" aria-hidden><EmojiIcon emoji="❤️" size={30} /></span>
             <span className="board__avatar"><img src={partner ? CHARACTERS[partner.character].src : CHARACTERS.duo.src} alt="" /></span>
           </div>
           <div className="board__rel">
